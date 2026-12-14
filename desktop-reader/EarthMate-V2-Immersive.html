@@ -1,0 +1,1462 @@
+<!doctype html>
+<html lang="zh-CN" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EarthMate V2 · 校园全景与沉浸阅读</title>
+<meta name="google" content="notranslate">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{
+  --ink:#172237;--blue:#1469e6;--line:#e2e9f1;--paper:#fff;--gray:#617087;
+  --display:"Arial Black","Arial",sans-serif;
+  --ui:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI","PingFang SC","Microsoft YaHei UI","Microsoft YaHei",sans-serif;
+}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 var(--ui)}
+h1,h2,h3,p,blockquote{margin:0}
+a,button,summary,select{color:inherit;cursor:pointer}
+a{text-decoration:none}
+button,select,input,textarea{font:inherit}
+button{border:0;background:none;padding:0}
+button,a{transition:color .2s,background .2s,transform .25s}
+button:focus-visible,a:focus-visible,summary:focus-visible,.language:focus-within{outline:3px solid #5877f9;outline-offset:4px}
+[hidden]{display:none!important}
+::selection{background:#d4e0ff}
+svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
+.wrap{width:min(88%,1400px);margin:auto}
+.top{position:sticky;top:0;z-index:20}
+.bar,.bar nav,.actions,.logo,.language,.section-head,.switch,.back,.pill,.round,.book strong,.demo a,footer,footer button,.intro-buttons,.refs,.graph summary,.map,#mate header,dialog header,#results a,#return,.reply,#showAnswer{display:flex;align-items:center}
+.bar{height:78px;justify-content:space-between;position:relative}
+.logo{font-size:21px;font-weight:950;letter-spacing:-.055em;gap:9px}
+.logo-globe{width:36px;height:36px;transition:transform .6s}
+.logo:hover canvas{transform:rotate(65deg)}
+.bar nav{gap:36px;position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
+nav a,nav button{display:flex;align-items:center;gap:5px;position:relative;font-size:14px;font-weight:600;color:#545552}
+nav button svg{order:-1;width:16px}
+nav a.active,nav a:hover,nav button:hover,.back:hover,#resume:hover,.demo a:hover,footer button:hover{color:var(--blue)}
+
+.round{width:40px;height:40px;justify-content:center;border-radius:100%}
+.round:hover,.para-meta button:hover{background:#0001}
+.actions{gap:13px}
+.language{position:relative;gap:9px;padding:9px 16px;font-size:14px;background:white;border:1px solid var(--line);border-radius:50px;font-weight:600}
+.language:after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+.language svg{order:-1}
+.language select{position:absolute;inset:0;width:100%;opacity:0}
+#progress{position:absolute;height:2px;top:100%;background:var(--blue)}
+/* Opening spread */
+.hero{overflow:clip}
+.stage{width:min(100%,1650px);position:relative;margin:auto;height:clamp(510px,44vw,740px);display:grid;place-items:center}
+.center{position:relative;text-align:center;padding-top:3%;z-index:1}
+.center h1{font:900 min(10.65vw,176px)/1 var(--display);letter-spacing:-.069em;padding-right:.1em;position:relative;animation:rise .8s both}
+#stroke{position:absolute;right:-1%;width:49%;height:31%;bottom:-16%;transform:rotate(-3deg);animation:draw .75s .48s both}
+.center p{margin:clamp(35px,3.1vw,52px) 0 25px;letter-spacing:.045em;color:#4e4f4b;font-size:clamp(15px,1.2vw,20px);animation:rise .8s .12s both}
+.pill{width:fit-content;justify-content:center;gap:20px;padding:15px 25px;color:white;background:var(--ink);border-radius:60px;font-size:15px;font-weight:600}
+.center .pill{margin:auto;animation:rise .8s .18s backwards}
+.pill:hover{background:var(--blue);transform:translateY(-3px)}
+.pill svg,.book svg{transition:transform .25s}
+.pill:hover svg{transform:translateY(2px)}
+.art,.art img,.art canvas{display:block;width:100%;height:100%}
+.art img,.art canvas{object-fit:cover}
+#collage{position:absolute;inset:0;--mx:0;--my:0;--scroll:0}
+.float{position:absolute;aspect-ratio:4/3;translate:calc(var(--mx)*var(--depth)) calc(var(--my)*var(--depth) - var(--scroll)*var(--speed)*1px);transition:translate .26s ease-out;animation:scatter .85s cubic-bezier(.2,.7,.25,1.12) backwards;rotate:var(--turn)}
+.float .art{transition:transform .45s cubic-bezier(.2,.7,.25,1.25)}
+.float:hover .art{transform:rotate(calc(-1 * var(--turn))) scale(1.11)}
+.f-campus,.f-court{width:15%;padding:.45%;background:white;border-radius:5px;box-shadow:0 15px 25px -12px #2224,0 3px 6px #0001}
+.f-campus{left:5.5%;top:10%;--turn:-11deg;--depth:23px;--speed:.13}
+.f-campus:after{content:"";position:absolute;left:32%;top:-6%;height:15%;width:36%;background:#f1dfacbb;transform:rotate(4deg)}
+.f-hello{width:14.5%;left:10.5%;bottom:10%;--turn:15deg;--depth:-34px;--speed:.24;animation-delay:.13s}
+.f-world{width:17.5%;right:7%;top:8%;--turn:8deg;--depth:-20px;--speed:.08;animation-delay:.19s}
+.f-court{width:14%;bottom:12%;right:10%;--turn:11deg;--depth:32px;--speed:.18;animation-delay:.08s}
+.f-spark{width:7.5%;left:30%;top:11%;--turn:12deg;--depth:-16px;--speed:.21;animation-delay:.25s}
+.f-hello .art,.f-world .art,.f-spark .art{filter:drop-shadow(0 5px 4px #28241b14)}
+.shelf,.chapter,.source,.paragraph{scroll-margin-top:110px}
+.shelf{padding:29px 0 90px;border-top:1px solid #d7d7d1}
+.section-head,footer,dialog header{justify-content:space-between}
+h2{font-size:clamp(27px,2.4vw,39px);font-weight:800;letter-spacing:-.025em}
+em{font:italic 1em/1.15 Georgia,serif;color:var(--blue);letter-spacing:-.055em}
+h2 em{font-size:.82em;margin-left:9px}
+.switch{gap:3px;background:#eef2f7;padding:4px;border-radius:26px}
+.switch button{width:39px;height:32px;display:grid;place-items:center;color:var(--gray);border-radius:25px}
+.switch button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #0001;color:var(--ink)}
+#books{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px;margin-top:30px}
+.book{display:block;overflow:hidden;background:#fff;border-radius:22px;box-shadow:0 0 0 1px #1517160e;transition:transform .4s,box-shadow .4s}
+.book:hover{transform:translateY(-7px);box-shadow:0 20px 38px -20px #191b2440}
+.book .art{aspect-ratio:1.69;height:auto;overflow:hidden}
+.book .art>*{transition:transform .6s}
+.book:hover .art>*{transform:scale(1.065)}
+.book-info{padding:25px 28px 29px}
+.book p,.chapter header p,.intro-text>p:first-of-type{font-size:13px;color:var(--blue);font-weight:650}
+.book h3{font-size:26px;letter-spacing:-.035em;margin:5px 0}
+.book-info span,.demo p,.source p,.rest p{color:var(--gray);line-height:1.8}
+.book strong{gap:10px;margin-top:24px;font-size:14px}
+.book:hover strong svg{transform:translateX(5px)}
+#books.list{display:flex;flex-direction:column;gap:14px}
+.list .book{display:flex;align-items:center;padding:12px;gap:20px}
+.list .art{width:170px;border-radius:13px}
+.list .book-info{flex:1;position:relative;padding:0 110px 0 0}
+.list strong{position:absolute;right:20px;top:50%;transform:translateY(-50%);margin:0}
+.demo{padding:6%;background:#e6ebff;border-radius:28px;display:grid;grid-template-columns:1fr 1.08fr;align-items:center;gap:9%;margin-bottom:80px}
+.demo>div>p{margin:15px 0 24px}
+.demo a{gap:10px;font-weight:700;width:fit-content}
+.example{background:white;box-shadow:0 14px 35px #35437e14;padding:30px;border-radius:19px;transform:rotate(2deg)}
+.example .snippet{color:var(--ink);margin-top:0}
+.reply{gap:12px;border-top:1px solid var(--line);padding-top:15px;align-items:flex-start}
+.reply p{font-size:14px}
+.mate-art{display:block;width:60px;height:45px;flex:none;margin-left:-7px}
+footer{padding:30px 0;border-top:1px solid var(--line);font-size:14px}
+footer a{font-family:var(--display);letter-spacing:-.07em}
+footer span{font-family:var(--ui);margin-left:5px;font-weight:bold;letter-spacing:0}
+footer button{gap:6px}
+/* The cover is a continuous landscape. Text and controls stay live. */
+#intro{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:clamp(370px,31.25vw,610px);background:#f1f7ff}
+.cover{position:absolute;inset:0;z-index:-1;transform:translateY(var(--drift,0))}
+.cover .art:not(.econ),.cover .custom{mask-image:linear-gradient(90deg,transparent 12%,#000 63%)}
+.cover .art:not(.econ){width:72%;margin-left:auto}
+svg.scene,svg.still{width:100%;height:100%;display:block;stroke:none;fill:initial;stroke-width:initial}
+.book .scene{width:184%;margin-left:-81%}
+.scene .clouds{animation:clouds 26s ease-in-out infinite alternate}
+.scene .plane{animation:drift 6s ease-in-out infinite}
+.trail{animation:glide 32s infinite linear}
+@keyframes clouds{to{translate:42px 0}}
+@keyframes glide{to{stroke-dashoffset:-320}}
+@keyframes drift{50%{translate:6px -9px}}
+.intro-text{margin-left:max(9%, (100vw - 1210px)/2);padding-block:32px;animation:rise .6s both}
+#intro .intro-text>p{font-size:16px;color:#365276;letter-spacing:.055em}
+#intro h1{font-size:clamp(48px,5vw,88px);line-height:1.22;letter-spacing:-.045em;margin:9px 0 2px}
+#intro em{display:block;color:#3e668d;font:italic clamp(25px,2.45vw,46px)/1.25 Georgia,serif;letter-spacing:-.045em}
+.intro-buttons{gap:15px;margin-top:32px}
+#start{padding:12px 21px;background:#1667ed;box-shadow:0 5px 16px #0354cb26}
+#start:hover{background:#0056d8}
+#resume{padding:11px 17px;border-radius:50px;background:#ffffffa6;backdrop-filter:blur(10px);font-size:14px}
+.desk{display:grid;grid-template-columns:.72fr minmax(0,2.82fr) 1fr;gap:4%;align-items:start;width:min(92%,1370px);padding:clamp(44px,4vw,74px) 0 105px}
+.toc,.rail{position:sticky;top:108px}
+.toc{width:min(100%,162px);justify-self:center}
+.toc button{width:100%;display:flex;align-items:center;gap:15px;text-align:left;font-weight:500;font-size:15px;padding:11px 16px;margin:3px auto;border-radius:14px;color:#647187}
+.toc .book-title{font-weight:700;color:var(--ink);padding-block:5px 15px;font-size:19px;letter-spacing:-.03em}
+.toc button span,.toc button svg{font:500 14px/1.4 var(--ui);width:18px;text-align:center}
+.toc button:hover{background:#f4f7fc}
+.toc button.on{background:#eaf3ff;color:#0663dc;font-weight:600}
+#article{min-width:0;--indent:clamp(46px,4vw,65px)}
+.chapter{margin-bottom:65px}
+.chapter>header{display:flex;align-items:center;justify-content:space-between;margin:0 0 22px var(--indent);gap:8px}
+.chapter h2{font-size:clamp(25px,2vw,34px);line-height:1.5;letter-spacing:-.04em}
+.taskBtn{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;color:#506077;padding:8px 12px;border-radius:18px;background:#f3f6fa}
+.taskBtn:hover{background:#e9f1ff;color:var(--blue)}
+.taskBtn svg{width:16px}
+.paragraph{display:grid;grid-template-columns:var(--indent) minmax(0,1fr);padding:9px 0 32px}
+.para-meta{display:flex;flex-direction:column;align-items:start;gap:4px;user-select:none;padding-top:6px}
+.para-meta small,.source small,.refs small,#results small,.graph summary small{font:500 13px/1.8 var(--ui);font-variant-numeric:tabular-nums;color:#788399;letter-spacing:.01em}
+.para-meta small{transition:color .3s;margin-bottom:4px}
+.para-meta button{display:grid;place-items:center;border-radius:50%;width:29px;height:29px;margin-left:-3px;color:#8793a6;opacity:.48;transition:opacity .22s,background-color .22s,color .22s}
+.para-meta button svg{width:16px;height:16px}
+.paragraph:is(:hover,:focus-within,.noted) .para-meta button,.para-meta button[aria-pressed=true],.para-meta button[aria-expanded=false]{opacity:1}
+.para-meta button[aria-pressed=true] svg{fill:currentColor}
+.para-meta button:hover,.para-meta button[aria-pressed=true],.para-meta button[aria-expanded=false],.noted small,.paragraph:hover small{color:var(--blue)}
+.para-meta button:hover,.para-meta button[aria-expanded=false]{background:#edf5ff}
+.original{font-size:clamp(18px,1.36vw,22px);line-height:1.9;letter-spacing:.023em;font-weight:400;text-wrap:pretty;line-break:strict}
+.bilingual{display:grid;grid-template-rows:1fr;transition:grid-template-rows .4s var(--ease),opacity .28s}
+.bilingual>div{overflow:hidden}
+.bilingual.folded,.mono .bilingual{grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .4s var(--ease),opacity .24s,visibility .4s}
+.mono .fold{visibility:hidden}
+.translation{font-size:clamp(15px,1.15vw,18px);line-height:1.63;letter-spacing:.005em;color:#5c6b80;margin:14px 0 1px;padding-left:17px;position:relative;text-wrap:pretty}
+.translation:before{content:"";position:absolute;inset:4px auto 4px 0;width:2px;background:#dbe5f3;transition:background .35s;border-radius:4px}
+.noted .translation:before{background:#7ab4ff}
+.word{cursor:pointer;transition:background-color .22s,color .22s;border-radius:5px}
+.word:hover,mark{color:#06489b;background:#dceeff;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+mark{animation:flash .68s both}
+.graph{background:linear-gradient(108deg,#eff5ff,#f6f9fd);margin:6px 0 32px var(--indent);border-radius:21px}
+summary{list-style:none}
+summary::-webkit-details-marker{display:none}
+.graph summary{padding:18px 22px;gap:12px;font-weight:600;color:#245992}
+.graph summary small{margin-left:5px}
+.graph summary svg:last-child{margin-left:auto;transition:transform .32s var(--ease)}
+.graph[open] summary svg:last-child{transform:rotate(45deg)}
+details::details-content{height:0;opacity:0;overflow:hidden;transition:height .45s var(--ease),opacity .32s,content-visibility .45s allow-discrete}
+details[open]::details-content{height:auto;opacity:1}
+.map{padding:3px 18px 19px;gap:7px;color:#5b87bc}
+.map button{background:white;border-radius:14px;flex:1;padding:18px 5px;align-self:stretch;box-shadow:0 4px 12px #203e7610;color:#203858}
+.map button:hover{transform:translateY(-3px)}
+.map button[aria-pressed=true]{background:#226ee8;color:white}
+.map b{display:block;font-size:16px;margin-top:6px}
+.source{border-top:1px solid var(--line);margin-left:var(--indent);padding:36px 0 52px;font-size:14px}
+.source blockquote{font:600 23px/1.65 var(--ui);margin:12px 0;letter-spacing:.01em}
+#article>.pill{margin-left:var(--indent)}
+.source a,#showAnswer,.check button{color:var(--blue);font-weight:600;display:inline-flex;gap:6px;margin-top:13px}
+.rail{display:grid;grid-template-areas:"note";min-width:0;z-index:4}
+.rest,#mate{grid-area:note;align-self:start}
+.rest{text-align:center;padding:18px 0 0}
+#deskObject{max-width:215px;margin:0 auto}
+.still g{transition:transform .62s var(--ease),opacity .42s}
+.still .hand{transition:transform .85s var(--ease)}
+[data-scene=first] .value{transform:translateY(11px);opacity:0}
+[data-scene=sum] .hand{transform:rotate(60deg)}
+[data-scene=book] .value{transform:translate(-8px,-10px)}
+[data-scene=book] .time{opacity:0;transform:translateY(-20px) scale(.93)}
+[data-scene=book] .volumes{transform:translateY(-20px)}
+#quick{display:inline-flex;justify-content:center;align-items:center;border-radius:30px;padding:7px 17px 7px 8px;gap:4px;border:1px solid #132e5f10;box-shadow:0 5px 18px #10245010;background:#ffffffd9;backdrop-filter:blur(14px);font-size:14px;font-weight:600}
+#quick:hover{transform:translateY(-3px);background:#eff6ff}
+#quick .mate-art{width:39px;height:30px;margin:0}
+#mate{border-radius:25px;background:#ffffffec;backdrop-filter:blur(28px);border:1px solid #c6d3e555;box-shadow:0 20px 60px #1437650f,0 3px 12px #1437650a;overflow:hidden;display:flex;flex-direction:column;max-height:calc(100dvh - 136px);justify-self:center;width:clamp(292px,23vw,360px)}
+#mate small{font-weight:400;color:var(--gray);font-size:12px}
+#mate header{gap:8px;padding:15px 17px;background:#eff3ff}
+#mate header small{display:block}
+#mate header button{margin-left:auto}
+.responses{overflow:auto;padding:17px 21px}
+.responses blockquote{border-left:3px solid var(--blue);padding-left:10px}
+#quote{max-height:110px;overflow:auto;font-size:14px}
+.guidance{line-height:1.65;margin:19px 0}
+.guidance p{margin-top:9px;color:#454952}
+.refs{flex-wrap:wrap;gap:6px}
+.refs button{color:var(--blue);background:#f0f3ff;padding:4px 7px;border-radius:7px;font-size:12px}
+.check{border-top:1px solid var(--line);margin-top:17px;padding-top:14px;font-size:14px}
+.check summary{font-weight:600}
+.check summary:after{content:'+';float:right}
+.check[open] summary:after{content:'−'}
+.check textarea,#search{display:block;width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--paper);margin-top:10px;resize:vertical}
+.check p{margin-top:10px}
+#return{gap:9px;justify-content:center;color:white;background:var(--blue);padding:13px 7px;font-weight:600;flex:none}
+#ask,#graphReturn,#toast{position:fixed;z-index:30;padding:10px 16px;box-shadow:0 5px 22px #0002;font-size:14px}
+#ask{background:var(--blue)}
+#graphReturn,#toast{bottom:25px;left:50%;translate:-50% 0}
+#toast{background:#151516;color:white;border-radius:50px;pointer-events:none}
+dialog{border:0;padding:26px;border-radius:24px;width:min(590px,92vw);color:var(--ink);box-shadow:0 24px 90px #0002}
+dialog::backdrop{background:#15204338;backdrop-filter:blur(8px)}
+dialog h2{font-size:24px}
+#results{max-height:52vh;overflow:auto;margin-top:18px}
+#results a{justify-content:space-between;gap:15px;padding:15px 8px;border-top:1px solid var(--line)}
+#results a:hover{background:#eff3ff}
+#results p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:14px;line-height:1.8}
+@keyframes rise{from{opacity:0;transform:translateY(17px)}}
+@keyframes scatter{from{opacity:0;transform:scale(.65) rotate(-16deg)}}
+@keyframes draw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+/* A light navigation layer leaves the reading surface white. */
+:root{--ease:cubic-bezier(.22,.75,.2,1);interpolate-size:allow-keywords}
+.top{background:rgba(255,255,255,.79);backdrop-filter:blur(28px) saturate(165%);border-bottom:1px solid #0a234509}
+.bar{height:72px;width:min(92%,1460px)}
+.logo{font-size:20px}
+.logo-globe{width:32px;height:32px}
+.bar nav{gap:2px;padding:4px;background:#e6edf57d;box-shadow:inset 0 0 0 1px #233e6905;border-radius:32px}
+nav a,nav button{font-weight:500;font-size:14px;color:#43536b;line-height:1.3;padding:9px 19px;border-radius:28px;transition:color .3s,background .3s,box-shadow .35s}
+nav a.active{box-shadow:0 1px 6px #183e7212,0 1px 2px #0001;background:white;color:var(--ink)}
+.language{border:0;background:#edf3fbcc;font-size:13px;gap:8px}
+.actions{gap:6px}
+button:active,.pill:active{transform:scale(.965)}
+.center h1 span{display:inline-block;transition:transform .39s var(--ease)}
+.stage{height:clamp(490px,42vw,740px)}
+.hero{background:radial-gradient(ellipse at 50% 0%,#ecf6ff,white 70%)}
+.shelf{border-top:none}
+.book,.demo,.example{border-radius:26px}
+.book{box-shadow:0 8px 34px #18365c09,0 0 0 1px #3651740e}
+.demo{background:linear-gradient(120deg,#e5f2ff,#f1f6ff)}
+#mate header{background:linear-gradient(110deg,#edf5ff,#f7fbff)}
+#mate .mate-art{width:47px;height:36px}
+#mate header strong{font-size:17px}
+#mate .guidance{font-size:15px}
+#mate .guidance h3{font-size:21px;line-height:1.25}
+#return{background:#f1f6ff;color:#1263d4}
+#return:hover{background:#deedff}
+#results>p{display:block;font-size:17px}
+#search,.check textarea{background:#f2f6fb;border:none;outline-color:var(--blue)}
+#ask,#graphReturn,#toast,#mate,.rest,dialog,dialog::backdrop{
+ transition:opacity .26s var(--ease),transform .36s var(--ease),display .36s allow-discrete,overlay .36s allow-discrete;
+}
+:is(#ask,#graphReturn,#toast,#mate,.rest)[hidden],dialog:not([open]),dialog:not([open])::backdrop{opacity:0;pointer-events:none}
+:is(#ask,#graphReturn,#toast,#mate,.rest)[hidden],dialog:not([open]){transform:translateY(8px) scale(.98)}
+@starting-style{
+ :is(#ask,#graphReturn,#toast,#mate,.rest):not([hidden]),dialog[open]{opacity:0;transform:translateY(9px) scale(.98)}
+ dialog[open]::backdrop{opacity:0}
+}
+::view-transition-group(root){animation-duration:.32s}
+::view-transition-new(root){animation:come .42s var(--ease)}
+@keyframes come{from{opacity:0;transform:translateY(9px)}}
+@keyframes flash{from{background:#98c7ff}to{background:#dceeff}}
+@media(max-width:1200px){
+ .desk{width:93%;grid-template-columns:15% minmax(0,1fr) 22%;gap:2.8%}
+ .toc button{padding-inline:11px}
+ .intro-text{margin-left:6%}
+ #mate{width:min(27vw,306px);justify-self:end;margin-right:-2.3vw}
+ .book-info{padding:20px}
+ .book h3{font-size:22px}
+ #books{gap:15px}
+ .map{gap:3px;padding-inline:8px}
+ .map b{font-size:14px}
+}
+@media(max-width:1020px){
+ .wrap{width:92%}
+ .bar{height:64px}
+ .bar nav{position:static;transform:none}
+ nav a,nav button{padding:9px 13px;font-size:13px}
+ .bar nav svg{display:none}
+ .actions{gap:0}
+ .desk{display:block;width:88%;max-width:746px;padding-top:18px}
+ .toc{width:fit-content;max-width:100%;margin:0 auto 28px;z-index:3;top:72px;background:#edf2fbee;backdrop-filter:blur(20px);border-radius:28px;display:flex;gap:2px;padding:4px;box-shadow:0 4px 18px #2842650d,inset 0 0 0 1px #6471890a}
+ .toc .book-title,.toc span,.toc svg{display:none}
+ .toc button{margin:0;width:auto;white-space:nowrap;padding:7px 24px;font-size:14px;border-radius:25px}
+ .toc button.on{background:white;box-shadow:0 2px 6px #23375817}
+ .rail{position:fixed;bottom:18px;right:18px;top:auto;width:min(380px,92%);pointer-events:none;z-index:5}
+ #mate{max-height:50dvh;width:100%;margin:0;pointer-events:auto}
+ .rest{justify-self:end;align-self:end;padding:0}
+ #quick{pointer-events:auto}
+ #deskObject{display:none}
+ .chapter,.paragraph,.source{scroll-margin-top:140px}
+ #article{--indent:47px}
+ .demo{grid-template-columns:1fr;gap:24px}
+ .book-info span{font-size:13px}
+ .book-info{padding:16px}
+ .book h3{font-size:20px}
+ #intro{min-height:334px}
+ #intro .cover{left:-12%;right:-6%}
+ #intro .cover:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#f0f8ff 6%,#edf6ffbf 28%,transparent 60%)}
+ #intro .scene{object-position:center right}
+}
+@media(max-width:680px){
+  .wrap{width:91%}
+  .logo{font-size:17px;gap:4px}
+  .logo-globe{width:28px;height:28px}
+  .bar nav a{display:none}
+  .bar nav button{font-size:0}
+  .bar nav button svg{display:block;width:21px}
+  .bar nav{margin-left:auto;margin-right:6px}
+  .language{font-size:12px;padding:8px 10px}
+  .stage{height:490px}
+  .center{padding-top:0}
+  .center h1{font-size:min(16vw,74px)}
+  .center p{font-size:13px;max-width:88vw;letter-spacing:0;margin:20px auto}
+  .f-campus{width:min(25%,122px);top:8%;left:10%}
+  .f-world{width:min(28%,140px);top:5%;right:10%}
+  .f-spark{width:12%;left:44%}
+  .f-court{bottom:6%;width:23%}
+  .f-hello{bottom:5%;width:24%}
+  .pill{font-size:14px;padding:12px 21px}
+  #books{grid-template-columns:1fr}
+  .bar nav{padding:0;background:none;box-shadow:none;margin:0 0 0 auto}
+  .bar nav button{padding:10px}
+  #intro{min-height:350px;align-items:flex-start}
+  #intro .cover{left:-75%;right:-15%}
+  #intro .cover:after{background:linear-gradient(115deg,#f0f8ff 36%,#eff7ffac 50%,transparent 69%)}
+  #intro h1{font-size:40px}
+  #intro .intro-text>p{font-size:14px}
+  #intro em{font-size:22px}
+  .intro-buttons{margin-top:20px;flex-direction:column;align-items:start;gap:9px}
+  #resume,#start{padding:9px 16px;font-size:13px}
+  .shelf{padding-bottom:45px}
+  .book-info{padding:22px}
+  .book-info span{font-size:15px}
+  .book h3{font-size:24px}
+  .list .art{width:28%}
+  .list .book-info{padding:0}
+  .list .book-info span,.list strong{display:none}
+  .list .book h3{font-size:18px}
+  h2 em{display:block;margin:0}
+  .demo{padding:25px 18px;margin-bottom:42px}
+  .example{padding:19px}
+  #article{--indent:33px}
+  .toc button{font-size:13px;padding:6px 18px}
+  .original{font-size:17px;line-height:1.9}
+  .translation{font-size:15px;padding-left:12px}
+  .para-meta small{font-size:12px}
+  .graph{margin-left:0}
+  .graph summary{font-size:14px;padding:16px}
+  .map button{width:100%}
+  .taskBtn{font-size:12px;padding:7px 9px}
+  .chapter h2{font-size:23px}
+  .map{flex-direction:column;padding:5px 16px 15px}
+  .map svg{transform:rotate(90deg)}
+  .map button{padding:9px}
+  .rail{width:calc(100% - 28px)}
+  #mate{max-height:47dvh}
+  .desk{padding-bottom:90px}.desk:has(#mate:not([hidden])){padding-bottom:53vh}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .float{translate:none}.cover{transform:none}
+}
+@media(min-width:681px) and (max-width:900px){.f-campus{top:12%}.f-world{top:11%}.f-hello,.f-court{bottom:15%}}
+@media(max-width:680px){.f-spark{width:min(12%,58px)}.f-court{width:min(23%,115px)}.f-hello{width:min(24%,128px)}}
+
+/* Preferences and page navigation */
+.rail{grid-template-columns:minmax(0,1fr)}
+#mate{width:clamp(298px,22vw,348px);min-width:0}
+#quick:disabled{opacity:0;pointer-events:none}
+#readingPrefs{font:500 18px/1 var(--ui);letter-spacing:-.06em}
+#settings{inset:66px max(4%, (100% - 1460px)/2) auto auto;margin:0;width:min(296px,94vw);border:1px solid #d9e3f17a;padding:16px 18px;border-radius:25px;box-shadow:0 12px 50px #0d29551c,0 3px 9px #0d295509;background:#fffffff0;backdrop-filter:blur(22px);color:var(--ink);transition:opacity .2s,transform .3s var(--ease),display .3s allow-discrete,overlay .3s allow-discrete}
+#settings:not(:popover-open){opacity:0;transform:translateY(-7px) scale(.98)}
+@starting-style{#settings:popover-open{opacity:0;transform:translateY(-7px) scale(.98)}}
+#settings>div,.modes,#pager,#pager button{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#pageOptions{margin-top:12px}
+.modes{width:185px;background:#e8eff8a8;border-radius:25px;padding:4px}
+.modes button{height:34px;border-radius:22px;flex:1;font-size:14px}
+.modes button:disabled{opacity:.34}
+.modes button[aria-pressed=true],.modes button:hover{background:white;box-shadow:0 1px 4px #253e6517}
+#larger{font-size:20px}
+#pager{margin:0 0 36px var(--indent)}
+#pager button{color:var(--blue);background:#f0f6ff;padding:10px 18px;border-radius:30px}
+#pager button[data-jump=chapter1]:first-child:last-child:has(svg:last-child){margin-left:auto}
+.notes{margin-top:24px}
+.notes summary{display:flex;align-items:center;gap:12px;font-weight:600}
+.notes summary:after{content:'+';transition:transform .32s}
+.notes[open] summary:after{transform:rotate(45deg)}
+.notes p{margin-top:13px}
+.original{font-size:calc(clamp(18px,1.36vw,22px) * var(--scale,1))}
+.translation{font-size:calc(clamp(15px,1.15vw,18px) * var(--scale,1))}
+@media(min-width:1361px) and (max-width:1570px){#mate{justify-self:end;margin-right:-1.7vw}}
+@media(min-width:1021px) and (max-width:1360px){
+ #mate{justify-self:end;width:clamp(225px,22.45vw,306px);margin-right:-2vw}
+ .responses{padding:16px}
+}
+@media(max-width:1020px){
+ #mate{width:100%}
+ .desk:has(#mate:not([hidden])){padding-bottom:52vh}
+ #settings{top:58px}
+ .bar nav{gap:0}
+ nav a,nav button{padding-inline:10px}
+}
+@media(max-width:750px){.bar nav #homeLink{display:none}.logo{font-size:17px}.language{padding-inline:9px}}
+@media(max-width:680px){
+ .original{font-size:calc(17px * var(--scale,1))}
+ .translation{font-size:calc(15px * var(--scale,1))}
+ .actions .round,.bar nav button{width:33px;height:33px;padding:0;justify-content:center}
+ .language{gap:6px}
+ .language svg{display:none}
+ .rail{bottom:12px;right:12px;width:calc(100% - 24px)}
+ #quick{padding:5px 13px 5px 4px}
+ #mate{max-height:47dvh}
+}
+@media(max-width:360px){.logo{font-size:0}.bar{gap:0}}
+
+#intro{scroll-margin-top:78px}
+#compactAsk{display:none}
+#results a{animation:rise .24s backwards}
+@media(max-width:1020px){
+ .rest{display:none}
+ #compactAsk{display:flex;color:var(--blue);background:#ffffff8a}
+ #compactAsk:disabled{opacity:.45;cursor:default}
+ .toc{isolation:isolate}
+ .toc::before{content:'';position:absolute;pointer-events:none;inset:-8px calc((100% - 94vw)/2) -12px;z-index:-1;background:linear-gradient(#fff 50%,#ffffffed 74%,#ffffff00);border-radius:0}
+ .toc{background:none;box-shadow:none;backdrop-filter:none}
+ .toc::after{content:'';position:absolute;pointer-events:none;inset:0;z-index:-1;border-radius:inherit;background:#edf2fa;box-shadow:inset 0 0 0 1px #63708a0a,0 3px 14px #2d4c8810}
+ .toc button{padding-inline:20px}
+}
+@media(max-width:680px){
+ .toc button{padding-inline:clamp(11px,3.6vw,18px)}
+ #intro .cover:after{background:linear-gradient(115deg,#eff7ff 41%,#eff7ffb0 54%,transparent 70%)}
+}
+
+.book .econ.custom img{object-position:80% center}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar wrap">
+    <a href="#home" class="logo" aria-label="地球同桌首页"><canvas class="logo-globe" width="100" height="100"></canvas>地球同桌</a>
+    <nav><a href="#home" id="homeLink">首页</a><a href="#shelf" id="shelfLink">课程书架</a><button data-icon="bookmark" id="saved">我的书签</button></nav>
+    <div class="actions">
+      <button class="round" id="readingPrefs" aria-label="阅读设置" title="阅读设置" popovertarget="settings" hidden>Aa</button>
+      <button class="round" data-icon="search" id="find" aria-label="搜索课文和课程" title="搜索课程与正文 (Ctrl K)"></button>
+      <label class="language" data-icon="language" title="选择对照语言">
+        <span id="languageLabel"></span>
+        <select aria-label="选择对照语言 Reading language" id="language">
+          <option value="en">中文 + English</option>
+          <option value="id">中文 + Bahasa Indonesia</option>
+          <option value="vi">中文 + Tiếng Việt</option>
+          <option value="zh">仅中文原文</option>
+        </select>
+      </label>
+    </div>
+  </div>
+  <div id="progress"></div>
+</header>
+<div id="settings" popover aria-label="阅读设置">
+  <div><span>字号</span><div class="modes"><button id="smaller" aria-label="缩小字号">A</button><button id="normal" title="恢复默认字号"></button><button id="larger" aria-label="增大字号">A</button></div></div>
+  <div id="pageOptions"><span>阅读</span><div class="modes"><button id="continuous">连续</button><button id="paged">分页</button></div></div>
+</div>
+<main id="home">
+  <section class="hero" aria-labelledby="brand">
+    <div class="stage">
+      <div id="collage" aria-hidden="true"></div>
+      <div class="center">
+        <h1 id="brand">EarthMate<canvas id="stroke" width="900" height="150" aria-hidden="true"></canvas></h1>
+        <p>用熟悉的语言，读懂中文教材。</p>
+        <a href="#shelf" class="pill" data-icon="down">探索课程</a>
+      </div>
+    </div>
+  </section>
+  <section class="wrap shelf" id="shelf">
+    <div class="section-head">
+      <h2>课程书架 <em>Bookshelf</em></h2>
+      <div class="switch" aria-label="书架布局">
+        <button data-icon="grid" id="grid" aria-label="卡片视图" aria-pressed="true"></button>
+        <button data-icon="list" id="list" aria-label="列表视图" aria-pressed="false"></button>
+      </div>
+    </div>
+    <div id="books"></div>
+  </section>
+  <section class="wrap demo" id="meet">
+    <div><h2>认识小桌 <em>Meet your AI mate</em></h2>
+      <p>划选原文，查词义、看提示、核对出处。</p>
+      <a href="#read/econ/P04" data-icon="arrow">试读 P04</a>
+    </div>
+    <div class="example">
+      <p class="snippet">即使小林放弃社团活动，也<mark>无法同时做这两份工作</mark>。</p>
+      <div class="reply"><span class="mate-art"></span><div><b>小桌</b><p>如果两份工作都在周三下午，她能同时拿到两份报酬吗？</p></div></div>
+    </div>
+  </section>
+</main>
+<main id="reader" hidden>
+  <section id="intro"></section>
+  <div class="wrap desk">
+    <aside class="toc" id="toc"></aside>
+    <article id="article"></article>
+    <aside class="rail">
+      <div class="rest"><div id="deskObject"></div><button id="quick" aria-label="在小桌中查看当前段落"><span class="mate-art"></span>问小桌</button></div>
+      <section id="mate" hidden aria-label="小桌伴读">
+        <header><span class="mate-art"></span><div><strong>小桌</strong><small>伴读示例</small></div>
+        <button data-icon="close" id="closeMate" class="round" aria-label="收起小桌"></button></header>
+        <div class="responses" id="responses"></div>
+        <button id="return" data-icon="back"></button>
+      </section>
+    </aside>
+  </div>
+</main>
+<footer class="wrap"><a href="#home">EarthMate <span>地球同桌</span></a><button id="backTop" data-icon="up">回到顶部</button></footer>
+<dialog id="modal" aria-labelledby="dialogTitle">
+  <header><h2 id="dialogTitle"></h2><button class="round" data-icon="close" id="dismiss" aria-label="关闭"></button></header>
+  <input id="search" type="search" placeholder="课程、概念或正文中的关键词" aria-label="搜索教材">
+  <div id="results"></div>
+</dialog>
+<button type="button" class="pill" id="ask" hidden></button>
+<button type="button" class="pill" id="graphReturn" hidden></button>
+<div id="toast" role="status" hidden></div>
+
+<!-- courses.js -->
+<script>
+// Language order in each translation array: Chinese, English, Indonesian, Vietnamese.
+const courseList = [
+  {
+    id:'econ',subject:'微观经济学',title:'机会成本',english:'Opportunity Cost',
+    description:'用小林的两个小时，看懂选择与取舍。',
+    task:'小林选择了什么？她放弃的最佳可行选项是什么？如何确定它的价值？',
+    chapters:[
+      {title:'案例',ids:['P01','P02','P03'],graph:['P03','参加社团活动','做助教','80 元报酬']},
+      {title:'变式',ids:['P04','P05','P06'],graph:['P05','参加社团活动','整理图书','50 元报酬']}
+    ]
+  },
+  {
+    id:'stats',subject:'统计学基础',title:'平均数与中位数',english:'Mean & Median',
+    description:'用五位同学的通勤时间，发现极端值的影响。',
+    task:'有一名同学住得很远，平均通勤时间会发生什么变化？',
+    chapters:[{title:'五个人的通勤时间',ids:['S01','S02'],graph:['S02','平均数','24 分钟','中位数仍是 10 分钟']}]
+  },
+  {
+    id:'design',subject:'视觉传达',title:'视觉层级',english:'Visual Hierarchy',
+    description:'从一张社团海报，读懂信息的先后次序。',
+    task:'在路过一张海报的几秒钟里，你会先读到哪条信息？',
+    chapters:[{title:'一张校园海报',ids:['D01','D02'],graph:['D02','活动名称','时间和地点','报名方式']}]
+  }
+];
+const paragraphs = {
+  P01:['周三下午，小林有两个小时可以自由安排。社团活动、助教工作和整理图书都在这段时间进行，她最多只能参加其中一项。她最终选择了社团活动。',
+    'Xiaolin has two free hours on Wednesday afternoon. A club event, a teaching assistant shift and a library shelving shift all take place at the same time. She can choose at most one. She decides to go to the club event.',
+    'Pada Rabu sore, Xiaolin punya dua jam waktu luang. Kegiatan klub, pekerjaan asisten pengajar, dan tugas menata buku berlangsung pada waktu yang sama. Ia hanya bisa memilih satu. Akhirnya ia memilih kegiatan klub.',
+    'Chiều thứ Tư, Tiểu Lâm có hai giờ rảnh. Sinh hoạt câu lạc bộ, làm trợ giảng và xếp sách đều diễn ra cùng lúc nên cô chỉ có thể chọn một việc. Cuối cùng, cô chọn sinh hoạt câu lạc bộ.'],
+  P02:['为了参加社团活动，小林放弃了两份都已确认可以参加的工作。做助教可以获得 80 元报酬，整理图书可以获得 50 元报酬。本例假定两份工作的其他收益与负担相同。因此，在被放弃的选项中，她更看重助教工作。',
+    'To attend the event, Xiaolin gives up two confirmed job offers. Working as a teaching assistant pays 80 yuan. Shelving books pays 50 yuan. Assume all other benefits and demands are equal. Of the two jobs she gives up, she values the teaching assistant shift more.',
+    'Untuk menghadiri kegiatan klub, Xiaolin melepas dua tawaran kerja yang sudah pasti. Menjadi asisten pengajar menghasilkan 80 yuan, sedangkan menata buku menghasilkan 50 yuan. Dengan manfaat dan beban lainnya dianggap sama, ia lebih menghargai pekerjaan asisten pengajar.',
+    'Để tham gia câu lạc bộ, Tiểu Lâm từ bỏ hai công việc mà cô chắc chắn có thể làm. Trợ giảng được trả 80 tệ, xếp sách được trả 50 tệ. Giả sử lợi ích và gánh nặng khác như nhau, cô đánh giá việc trợ giảng cao hơn.'],
+  P03:['机会成本是作出选择时放弃的最佳可行替代选项的价值。在这个例子里，参加社团活动是小林的选择，做助教是她放弃的最佳可行替代选项，80 元报酬是这个选项的价值。即使社团活动免费参加，这个下午的选择仍有机会成本。',
+    'Opportunity cost is the value of the best available alternative given up when making a choice. Xiaolin chose the club event. Her best available alternative was the teaching assistant shift, worth 80 yuan. Even though the event is free, her choice still has an opportunity cost.',
+    'Biaya peluang adalah nilai alternatif terbaik yang tersedia tetapi dilepaskan saat membuat pilihan. Xiaolin memilih kegiatan klub. Alternatif terbaik yang ia lepaskan adalah pekerjaan asisten pengajar senilai 80 yuan. Meskipun kegiatan itu gratis, pilihannya tetap memiliki biaya peluang.',
+    'Chi phí cơ hội là giá trị của phương án khả thi tốt nhất bị từ bỏ khi đưa ra lựa chọn. Tiểu Lâm chọn sinh hoạt câu lạc bộ. Phương án tốt nhất cô bỏ qua là làm trợ giảng với thù lao 80 tệ. Dù hoạt động miễn phí, lựa chọn ấy vẫn có chi phí cơ hội.'],
+  P04:['有人把两份工作的报酬相加，说小林放弃了 130 元。回到时间安排就能发现，即使小林放弃社团活动，也无法同时做这两份工作。她实际能选到的最佳替代选项只带来 80 元报酬，因此这里不能把 80 元和 50 元相加。',
+    'Someone adds the two payments and says Xiaolin gave up 130 yuan. Look at the schedule. Even if she skipped the club event, she could not do both jobs at once. The best job available to her pays 80 yuan, so adding 80 and 50 would be a mistake.',
+    'Ada yang menjumlahkan kedua upah dan mengatakan Xiaolin kehilangan 130 yuan. Lihat jadwalnya. Sekalipun tidak ikut kegiatan klub, ia tidak dapat melakukan dua pekerjaan sekaligus. Pilihan terbaik yang tersedia hanya menghasilkan 80 yuan, jadi 80 dan 50 tidak dapat dijumlahkan.',
+    'Có người cộng cả hai khoản và cho rằng Tiểu Lâm đã bỏ qua 130 tệ. Nhìn vào lịch, dù không tham gia câu lạc bộ cô cũng không thể làm cả hai việc cùng lúc. Công việc tốt nhất cô có thể chọn chỉ trả 80 tệ nên không thể cộng 80 với 50.'],
+  P05:['现在改变一个条件。小林作决定之前，助教岗位已经取消，整理图书仍可获得 50 元报酬。假设除此以外没有其他可行选项，她仍然决定参加社团活动。这一次，她放弃的最佳可行替代选项是整理图书，机会成本相应变为 50 元。',
+    'Now change one condition. Before Xiaolin decides, the teaching assistant job is cancelled. Shelving books still pays 50 yuan. Assume no other alternatives are available. She still chooses the club event. Now her best available alternative is shelving books, so her opportunity cost falls to 50 yuan.',
+    'Sekarang satu syarat berubah. Pekerjaan asisten pengajar dibatalkan sebelum Xiaolin memutuskan. Menata buku masih menghasilkan 50 yuan. Anggap tidak ada alternatif lain. Ia tetap memilih kegiatan klub. Kini alternatif terbaik yang dilepaskan adalah menata buku, sehingga biaya peluang menjadi 50 yuan.',
+    'Bây giờ thay đổi một điều kiện. Trước khi Tiểu Lâm quyết định, việc trợ giảng đã bị hủy. Việc xếp sách vẫn trả 50 tệ. Giả sử không còn phương án khả thi nào khác, cô vẫn chọn câu lạc bộ. Công việc tốt nhất cô bỏ qua giờ là xếp sách, nên chi phí cơ hội còn 50 tệ.'],
+  P06:['如果这时又多出一份兼职，但不知道它的报酬，也不知道小林如何评价它，就无法确定这次选择的机会成本是多少。判断之前，要先弄清有哪些可行选项，以及当事人怎样比较它们的价值。',
+    'Suppose another part-time job becomes available. We know neither its pay nor how Xiaolin values it, so the opportunity cost cannot yet be determined. We first need to identify the feasible options and understand how she compares their value.',
+    'Jika muncul pekerjaan paruh waktu lain tetapi upahnya dan penilaian Xiaolin belum diketahui, biaya peluang belum dapat ditentukan. Cari tahu dahulu pilihan yang tersedia dan cara ia membandingkan nilainya.',
+    'Nếu có thêm một công việc bán thời gian nhưng chưa biết thù lao và cách Tiểu Lâm đánh giá nó, ta chưa thể xác định chi phí cơ hội. Trước hết cần biết các phương án khả thi và cách cô so sánh giá trị của chúng.'],
+  S01:['五位同学上学分别用了 5、10、10、15 和 20 分钟。平均数是总时间除以人数，等于 12 分钟。排好序后，正中间的数是中位数，即 10 分钟。',
+    'Five students take 5, 10, 10, 15 and 20 minutes to get to class. The mean is the total divided by five, or 12 minutes. The median is the middle value in order, 10 minutes.',
+    'Lima mahasiswa membutuhkan 5, 10, 10, 15 dan 20 menit ke kelas. Rata-rata adalah jumlah waktu dibagi lima, yaitu 12 menit. Median adalah nilai tengah setelah diurutkan, yaitu 10 menit.',
+    'Năm sinh viên đến lớp mất 5, 10, 10, 15 và 20 phút. Trung bình là tổng thời gian chia năm, bằng 12 phút. Trung vị là giá trị ở giữa sau khi sắp xếp, bằng 10 phút.'],
+  S02:['如果最后一位同学遇到堵车，时间从 20 分钟变成 80 分钟，平均数就升到 24 分钟，中位数仍是 10 分钟。极端值拉高了平均数。',
+    'If traffic increases the last trip from 20 to 80 minutes, the mean rises to 24 minutes. The median stays at 10. The extreme value pulls up the mean.',
+    'Jika perjalanan terakhir bertambah dari 20 menjadi 80 menit akibat macet, rata-rata naik menjadi 24 menit. Median tetap 10 menit. Nilai ekstrem menaikkan rata-rata.',
+    'Nếu tắc đường làm chuyến cuối tăng từ 20 lên 80 phút, trung bình tăng lên 24 phút. Trung vị vẫn là 10 phút. Giá trị cực lớn đã kéo trung bình lên.'],
+  D01:['摄影社在招新海报上写了活动名称、时间、地点和报名方式。如果所有文字一样大、一样粗，读者很难快速找到重点。',
+    'The photography club poster lists an event name, time, place and sign-up method. When every line is equally large and bold, the main message is hard to spot.',
+    'Poster klub fotografi memuat nama acara, waktu, tempat dan cara mendaftar. Jika semua tulisan sama besar dan tebal, pesan utama sulit ditemukan.',
+    'Áp phích câu lạc bộ nhiếp ảnh ghi tên sự kiện, thời gian, địa điểm và cách đăng ký. Nếu mọi dòng đều to và đậm như nhau, người đọc khó thấy ý chính.'],
+  D02:['把活动名称放大，时间和地点排在一起，报名方式用醒目的颜色标出。字号、间距和颜色共同建立了视觉层级。',
+    'Enlarge the event name, group the time and place, and highlight sign-up details in color. Size, spacing and color work together to create visual hierarchy.',
+    'Perbesar nama acara, kelompokkan waktu dan tempat, lalu tandai cara mendaftar dengan warna mencolok. Ukuran, jarak dan warna membentuk hierarki visual.',
+    'Phóng to tên sự kiện, nhóm thời gian và địa điểm, rồi tô màu nổi bật cho cách đăng ký. Cỡ chữ, khoảng cách và màu sắc cùng tạo nên phân cấp thị giác.']
+};
+const questions={
+  P01:['这些活动的时间有什么共同点？','What do the three activities have in common on the schedule?','Apa persamaan jadwal ketiga kegiatan itu?','Ba hoạt động này có điểm gì chung về thời gian?'],
+  P02:['除了报酬，两份工作还有什么差异？','Apart from pay, how do the two jobs differ here?','Selain upah, apa perbedaan kedua pekerjaan ini?','Ngoài thù lao, hai công việc khác nhau ở đâu?'],
+  P03:['活动免费，为什么依然有成本？','If the event is free, what does Xiaolin still give up?','Jika acaranya gratis, apa yang tetap dilepaskan Xiaolin?','Dù hoạt động miễn phí, Tiểu Lâm vẫn phải từ bỏ điều gì?'],
+  P04:['两份工作都在周三下午，她能同时做完吗？','Both shifts are on Wednesday afternoon. Can Xiaolin work both at once?','Kedua pekerjaan berlangsung Rabu sore. Bisakah Xiaolin mengerjakan keduanya sekaligus?','Cả hai việc đều diễn ra chiều thứ Tư. Cô có thể làm cả hai cùng lúc không?'],
+  P05:['做决定时，助教岗位还在吗？','Was the teaching assistant job still available when she decided?','Saat ia memutuskan, apakah pekerjaan asisten pengajar masih tersedia?','Khi cô quyết định, việc trợ giảng còn khả thi không?'],
+  P06:['比较新兼职和整理图书，还缺什么信息？','What would you need to know to compare the new job with shelving books?','Informasi apa yang diperlukan untuk membandingkan kedua pekerjaan itu?','Cần biết thêm gì để so sánh hai công việc?'],
+  S01:['排好序后，哪个数在中间？','Which value falls in the middle?','Nilai mana yang ada di tengah?','Giá trị nào ở giữa?'],
+  S02:['最大的数变了，中间的数会变吗？','Does changing the largest number move the middle value?','Apakah nilai tengah ikut berubah?','Giá trị ở giữa có thay đổi không?'],
+  D01:['你想让读者先看到什么？','What should readers notice first?','Apa yang harus dilihat pertama kali?','Bạn muốn người đọc thấy gì trước?'],
+  D02:['哪些信息需要靠近彼此？','Which details belong together?','Informasi mana yang perlu dikelompokkan?','Thông tin nào cần đặt cạnh nhau?']
+};
+const glossary={
+  '机会成本':['机会成本','Opportunity cost','Biaya peluang','Chi phí cơ hội'],
+  '最佳可行替代选项':['最佳可行替代选项','Best available alternative','Alternatif terbaik yang tersedia','Phương án khả thi tốt nhất'],
+  '替代选项':['替代选项','Alternative','Alternatif','Phương án thay thế'],
+  '助教':['助教','Teaching assistant','Asisten pengajar','Trợ giảng'],
+  '报酬':['报酬','Pay','Upah','Thù lao'],
+  '平均数':['平均数','Mean','Rata-rata','Trung bình'],
+  '中位数':['中位数','Median','Median','Trung vị'],
+  '视觉层级':['视觉层级','Visual hierarchy','Hierarki visual','Phân cấp thị giác']
+};
+const answers={
+ P01:['小林选了社团活动。三个活动在同一时段，因此她放弃了两份工作。','Xiaolin chose the club event. Since all three options overlap, she gave up both jobs.','Xiaolin memilih kegiatan klub. Karena ketiga kegiatan berlangsung bersamaan, ia melepas kedua pekerjaan.','Tiểu Lâm chọn hoạt động câu lạc bộ. Vì cả ba hoạt động trùng giờ, cô từ bỏ cả hai công việc.'],
+ P02:['两份工作都可选。其他条件相同，助教的 80 元比整理图书的 50 元更有价值。','Both jobs were available. Other things being equal, the 80-yuan teaching assistant shift was more valuable than shelving books for 50 yuan.','Kedua pekerjaan tersedia. Dengan kondisi lain yang sama, menjadi asisten pengajar seharga 80 yuan lebih bernilai daripada menata buku seharga 50 yuan.','Cả hai việc đều có thể chọn. Với các điều kiện khác như nhau, việc trợ giảng 80 tệ có giá trị hơn việc xếp sách 50 tệ.'],
+ P03:['机会成本是做选择时放弃的最佳可行替代选项的价值。小林放弃的助教工作值 80 元。','The value of the best available alternative given up when making a choice. Here, the teaching assistant shift is worth 80 yuan.','Nilai alternatif terbaik yang tersedia tetapi dilepaskan saat membuat pilihan. Di sini, pekerjaan asisten pengajar bernilai 80 yuan.','Giá trị của phương án khả thi tốt nhất bị từ bỏ khi lựa chọn. Ở đây, việc trợ giảng có giá trị 80 tệ.'],
+ P04:['两份工作时间重叠。小林最多赚 80 元，只有同时做两份工作才能赚到 130 元。','The shifts overlap. She could earn at most 80 yuan. Earning 130 yuan would require doing both jobs at once.','Waktu kedua pekerjaan bertabrakan. Ia hanya bisa memperoleh paling banyak 80 yuan. Untuk mendapat 130 yuan, ia harus bekerja di keduanya sekaligus.','Hai ca làm trùng nhau. Cô chỉ có thể kiếm tối đa 80 tệ. Muốn có 130 tệ, cô phải làm cả hai việc cùng lúc.'],
+ P05:['原先的助教工作值 80 元，但决定前岗位已取消。只有整理图书还可选，所以是 50 元。','The 80-yuan teaching assistant shift was cancelled before the decision. Only the library job was still available, so the opportunity cost is 50 yuan.','Pekerjaan asisten pengajar dengan upah 80 yuan sudah dibatalkan sebelum keputusan dibuat. Hanya menata buku yang masih tersedia. Biaya peluangnya 50 yuan.','Việc trợ giảng 80 tệ đã bị hủy trước khi quyết định. Chỉ còn việc xếp sách nên chi phí cơ hội là 50 tệ.'],
+ P06:['无法确定。要先知道新兼职的报酬和小林对它的评价。','There is not enough information. We need the new job’s pay and Xiaolin’s assessment of its value.','Informasi belum cukup. Kita perlu mengetahui upah pekerjaan baru dan penilaian Xiaolin.','Chưa đủ thông tin. Cần biết thù lao và cách Tiểu Lâm đánh giá công việc mới.']
+};
+const evidence={
+  P01:['她最多只能参加其中一项'],P02:['做助教可以获得 80 元报酬，整理图书可以获得 50 元报酬。'],
+  P03:['机会成本是作出选择时放弃的最佳可行替代选项的价值。','P02'],
+  P04:['即使小林放弃社团活动，也无法同时做这两份工作。','P01','P02'],
+  P05:['小林作决定之前，助教岗位已经取消'],P06:['不知道它的报酬，也不知道小林如何评价它'],
+  S01:['正中间的数是中位数'],S02:['平均数就升到 24 分钟，中位数仍是 10 分钟。','S01'],
+  D01:['如果所有文字一样大、一样粗'],D02:['字号、间距和颜色共同建立了视觉层级。','D01']
+};
+</script>
+
+<!-- art.js -->
+<script>
+// Each named slot accepts a replacement file in images/. The posters also work offline.
+const blue = '#2765ed', ink = '#161719', lime = '#a4e5d2', pink = '#ffb7cf', tangerine = '#ff7559';
+function globe(c,x,y,r,color,smile=false) {
+  c.save();
+  c.translate(x,y);
+  c.rotate(-.31);
+  c.strokeStyle=color;
+  c.lineWidth=r*.065;
+  for(const w of [1,.64,.015]) {
+    c.beginPath();
+    c.ellipse(0,0,w*r,r,0,0,2*Math.PI);
+    c.stroke();
+  }
+  for(const h of [-.49,0,.49]) {
+    const a=r*Math.sqrt(1-h*h);
+    c.beginPath();
+    c.moveTo(-a,h*r);
+    c.quadraticCurveTo(0,(h+.08)*r,a,h*r);
+    c.stroke();
+  }
+  if(smile) {
+    c.lineWidth=r*.055;
+    c.beginPath(); c.ellipse(0,0,r*1.45,r*.39,-.15,0,2*Math.PI); c.stroke();
+  }
+  c.restore();
+}
+function paint(canvas, name) {
+  const c=canvas.getContext('2d');
+  c.scale(canvas.width/400,canvas.height/300);
+  c.lineJoin='round'; c.lineCap='round';
+  function box(x,y,w,h,color) {
+    c.fillStyle=color;
+    c.fillRect(x,y,w,h);
+  }
+  function oval(x,y,rx,ry,color,angle=0) {
+    c.beginPath(); c.ellipse(x,y,rx,ry,angle,0,Math.PI*2);
+    c.fillStyle=color; c.fill();
+  }
+  function polygon(points,color) {
+    c.beginPath();
+    for(const [x,y] of points) c.lineTo(x,y);
+    c.closePath();
+    c.fillStyle=color; c.fill();
+  }
+  function line(points,color,width) {
+    c.beginPath();
+    for(const [x,y] of points) c.lineTo(x,y);
+    c.strokeStyle=color; c.lineWidth=width; c.stroke();
+  }
+  function text(str,x,y,size,color,font='Arial Black') {
+    c.fillStyle=color; c.font='900 '+size+'px "'+font+'"';
+    c.textAlign='center'; c.fillText(str,x,y);
+  }
+  function burst(x,y,r,n,color,ratio=.65) {
+    const vertices=[];
+    for(let i=0;i<n*2;i++) {
+      const a=i*Math.PI/n, d=i%2?r*ratio:r;
+      vertices.push([x+d*Math.cos(a),y+d*Math.sin(a)]);
+    }
+    polygon(vertices,color);
+  }
+  function smile(x,y,r) {
+    for(const side of [-1,1]) oval(x+side*r*.22,y-r*.18,r*.065,r*.17,ink);
+    c.beginPath(); c.arc(x,y,r*.5,.45,Math.PI-.45);
+    c.lineWidth=.068*r; c.strokeStyle=ink; c.stroke();
+  }
+  function campus() {
+    const sky=c.createLinearGradient(0,0,0,300);
+    sky.addColorStop(0,'#3485ec'); sky.addColorStop(1,'#bcdfff');
+    box(0,0,400,300,sky);
+    for(const [x,y] of [[22,89],[317,126],[95,177]]) {
+      for(let i=0;i<11;i++) oval(x+12*i,y-Math.sin(.31*i)*20,25,9+10*Math.sin(.31*i),'#fff9eb');
+    }
+    box(0,221,400,80,'#bf5c40');
+    box(0,213,400,11,'#fce6be');
+    for(let i=0;i<13;i++) {
+      box(10+i*32,237,15,45,'#f7d0a6');
+      box(12+i*32,240,11,37,'#323f4e');
+    }
+    box(165,121,81,179,'#f5ddba');
+    box(173,139,65,161,'#a74b36');
+    box(183,148,45,152,'#cd6b4b');
+    box(162,88,87,53,'#fff0cf');
+    for(let i=0;i<4;i++) box(170+i*20,96,10,36,'#37393d');
+    polygon([[148,90],[204,20],[264,90]],'#283f4c');
+    polygon([[148,90],[204,20],[203,90]],'#416069');
+    line([[205,25],[205,4]],ink,3);
+    oval(205,175,24,24,'#fff5dc');
+    line([[205,160],[205,175],[217,178]],ink,3);
+    for(const side of [0,400]) for(let i=0;i<10;i++)
+      oval(side+Math.cos(i)*65,274+Math.sin(i*3)*49,50,48,i%2?'#194d42':'#396748');
+  }
+  switch(name) {
+    case 'campus': campus(); break;
+    case 'world':
+      globe(c,200,151,118,blue,true);
+      burst(316,56,32,4,tangerine,.35);
+      break;
+    case 'hello':
+      burst(200,150,143,16,lime,.84);
+      smile(200,146,137);
+      break;
+    case 'court':
+      box(0,0,400,300,'#c5ddff');
+      for(let i=-300;i<400;i+=44) line([[i,0],[i+230,300]],'#e4efff',2);
+      oval(204,249,112,16,'#809ad0');
+      oval(200,140,106,106,tangerine);
+      c.save(); c.translate(200,140); c.rotate(.48);
+      line([[-105,0],[105,0]],ink,6);
+      line([[0,-105],[0,105]],ink,6);
+      for(const side of [-1,1]) {
+        c.beginPath(); c.moveTo(-88,side*59);
+        c.bezierCurveTo(-43,side*24,43,side*24,88,side*59);
+        c.stroke();
+      }
+      c.restore();
+      burst(313,64,48,4,'#fffde9',.24);
+      burst(84,202,30,4,'#fffde9',.26);
+      break;
+    case 'spark':
+      for(let i=0;i<5;i++) {
+        const a=i*Math.PI/5;
+        line([[200-128*Math.cos(a),150-128*Math.sin(a)],[200+128*Math.cos(a),150+128*Math.sin(a)]],tangerine,36);
+      }
+      break;
+    case 'mate':
+      oval(200,150,145,145,lime);
+      smile(200,145,155);
+      break;
+    case 'stats':
+      box(0,0,400,300,'#b6c6ff');
+      for(let i=0;i<15;i++) {
+        const h=30+175*Math.exp(-Math.pow((i-7)/3.6,2));
+        box(i*27,278-h,25,h,blue);
+        oval(i*27+12.5,278-h,12.5,8,'#f2f5ff');
+      }
+      burst(292,92,56,7,lime,.54);
+      break;
+    case 'design':
+      box(0,0,400,300,'#c7e9e6');
+      oval(240,124,109,109,'#f9fcff');
+      polygon([[21,263],[146,31],[272,263]],blue);
+      box(192,132,149,131,tangerine);
+      oval(145,162,35,35,lime);
+      break;
+  }
+  // A fine, repeatable print texture for the temporary artwork.
+  if(['campus','court','econ','stats','design'].includes(name)) {
+    const pixels=c.getImageData(0,0,canvas.width,canvas.height);
+    let seed=279;
+    for(let i=0;i<pixels.data.length;i+=4) {
+      seed=seed*16807%2147483647;
+      const noise=(seed/2147483647-.5)*(name==='campus'?38:23);
+      for(let j=0;j<3;j++) pixels.data[i+j]+=noise;
+    }
+    c.putImageData(pixels,0,0);
+  }
+}
+function artwork(name) {
+  const holder=document.createElement('span');
+  holder.className='art '+name;
+  holder.setAttribute('aria-hidden','true');
+  const canvas=document.createElement('canvas');
+  canvas.width=800; canvas.height=600;
+  if(name==='econ')holder.innerHTML=campusView(document.querySelector('.book .econ')?'lead':'shelf');
+  else{paint(canvas,name);holder.append(canvas);}
+  return holder;
+}
+globe(document.querySelector('.logo-globe').getContext('2d'),50,50,44,blue);
+for(const name of ['campus','hello','world','court','spark']) {
+  const frame=document.createElement('div');
+  frame.className='float f-'+name;
+  frame.append(artwork(name));
+  document.querySelector('#collage').append(frame);
+}
+for(const slot of document.querySelectorAll('.mate-art')) slot.append(artwork('mate'));
+const pen=document.querySelector('#stroke').getContext('2d');
+pen.fillStyle=tangerine;
+pen.beginPath();
+pen.moveTo(6,83); pen.bezierCurveTo(85,31,687,4,893,64);
+pen.bezierCurveTo(918,82,849,74,793,72);
+pen.bezierCurveTo(568,57,288,65,32,101);
+pen.quadraticCurveTo(3,106,6,83); pen.fill();
+pen.beginPath(); pen.moveTo(350,97); pen.quadraticCurveTo(552,62,798,85);
+pen.quadraticCurveTo(578,83,366,110); pen.fill();
+// Scalable scene for the course. The moving layers are independent of the text.
+const repeatArt=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+function campusView(prefix){
+  const id=n=>prefix+n, fill=n=>'url(#'+id(n)+')';
+  const trees=(y,scale,c1,c2)=>repeatArt(46,i=>{
+    const h=scale*(26+16*Math.sin(i*8.32)+11*Math.cos(i*2.17));
+    return `<g transform="translate(${i*36} ${y-h})"><circle r="${h+5}" fill="${c2}"/><circle cx="-8" cy="-8" r="${h*.84}" fill="${c1}"/></g>`;
+  });
+  const cypress=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-1 0v-134" stroke="#315475" stroke-width="4"/><path d="M0-196 Q-50 -12 0-16Q46-6 0-196" fill="#235572"/><path d="M0-196 Q-50-12 -3-16L6-80L0-68L4-120L-2-107Z" fill="${fill('leaf')}"/></g>`;
+  const cloud=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path fill="${fill('cloud')}" d="M0 0 Q56 -10 98 -12Q101 -31 132 -28 C144 -91 194 -64 198 -72 C230 -163 334 -116 326 -63 Q386 -67 400 -26 Q430 -29 465 -11L593 0Z"/></g>`;
+  const facade=(x,y,cols)=>`<g transform="translate(${x} ${y})">
+    <path fill="#3d5c87" d="M-10 0L19 -45H${cols*38-19}L${cols*38+10} 0Z"/>
+    <rect width="${cols*38}" height="220" fill="${fill('brick')}"/>
+    ${repeatArt(cols,i=>`<g transform="translate(${i*38+9} 12)">
+      ${repeatArt(3,j=>`<g transform="translate(0 ${j*56})"><path d="M0 38V7Q10 -7 20 7V38Z" fill="#fff0da"/><path fill="#425782" d="M2 36V9Q10-3 18 9V36Z"/><path d="M10 4V36M2 15H18" stroke="#f7d6bd" stroke-width="1.5"/></g>`)}
+    </g>`)}
+    ${repeatArt(3,i=>`<rect width="${cols*38+6}" x="-3" y="${i*56}" height="5" fill="#fff0de"/>`)}
+  </g>`;
+  return `<svg class="scene" viewBox="0 0 1600 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+  ${[['sky','#64acf9','#e7f6ff'],['cloud','#ffffff','#ffffff25'],['brick','#c87961','#ffd3ac'],['leaf','#87ba7c','#288783'],['grass','#93d2a1','#47a897']].map(([n,a,b])=>`<linearGradient id="${id(n)}" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`).join('')}
+  <linearGradient id="${id('haze')}"><stop stop-color="#f2f9ff"/><stop offset=".31" stop-color="#eaf6ff" stop-opacity=".94"/><stop offset=".59" stop-color="#d7edff" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="1600" height="500" fill="${fill('sky')}"/>
+  <circle cx="1333" cy="141" r="49" fill="#fffae0"/>
+  <g class="clouds">${cloud(445,244,1.4)}${cloud(1180,243,1.16)}${cloud(770,94,.42)}${cloud(1400,114,.52)}${cloud(844,188,.28)}</g>
+  <path d="M0 330 Q740 210 1120 330 Q1470 177 1650 228V500H0" fill="#89bce1"/>
+  <path d="M0 400 Q650 214 1000 372 Q1500 192 1650 310V500H0" fill="#609bc0"/>
+  ${trees(408,1.44,'#76bfb6','#559eab')}
+  ${facade(845,330,15)}${facade(1290,312,9)}
+  <g transform="translate(1132 0)">
+    <path d="M-58 441V207H58V441" fill="#e6a27e"/>
+    <path d="M13 207H58V441H13" fill="#ad6259"/>
+    <path d="M-52 432V212H-47V432M6 432V212H12V432M47 432V212H51V432" fill="#fff0dc"/>
+    <path d="M-57 207V149H57V207" fill="#fff7e4"/>
+    ${repeatArt(5,i=>`<path d="M${i*22-51} 197v-29a7 7 0 0 1 14 0v29z" fill="#344f7c"/>`)}
+    <path fill="#203e6b" d="M-68 153Q-22 118 -14 76H14Q22 118 68 153Z"/><path d="M-68 153Q-22 118 -14 76H-3L13 153Z" fill="#5078a0"/>
+    <path d="M-13 76L0 53L13 76Z" fill="#29436e"/><path d="M0 70V30" stroke="#3c536e" stroke-width="3"/><path d="M1 31 Q22 27 40 36Q25 36 1 44" fill="#ff724f"/>
+    ${[202,289,357].map(y=>`<rect x="-64" y="${y}" width="128" height="9" fill="#fff3d9"/><rect x="-60" y="${y+9}" width="120" height="4" fill="#954e484a"/>`).join('')}
+    <g transform="translate(-20 250)"><circle r="27" fill="#fff" stroke="#394e73" stroke-width="4"/><path d="M0 -18V0L13 8" stroke="#23395b" stroke-width="3.5" stroke-linecap="round" fill="none"/></g>
+    ${repeatArt(4,i=>`<path d="M${i*24-44} 345v-27a8 8 0 0 1 16 0v27z" fill="#465982" stroke="#ffedd2" stroke-width="3"/>`)}
+  </g>
+  ${facade(963,376,9)}
+  <path d="M946 379L1133 301L1321 379Z" fill="#375278"/><path d="M959 379L1133 310L1308 379Z" fill="#fff2da"/><path d="M990 373L1133 319L1278 373Z" fill="#e89e78"/>
+  <circle cx="1133" cy="351" r="14" fill="#486187" stroke="#ffead0" stroke-width="5"/>
+  ${repeatArt(9,i=>`<path d="M${i*38+974} 380h17v75h-17z" fill="#fff3d9"/>`)}
+  ${[711,771,831,902,946,1354,1392,1488,1534,1577].map((x,i)=>cypress(x,456,1.1+.31*Math.sin(i*2.4))).join('')}
+  ${trees(462,.8,'#65b28e','#3d938a')}
+  <path d="M0 447Q650 418 1030 450T1620 421V500H0Z" fill="${fill('grass')}"/>
+  <path d="M1033 500Q1126 479 1129 452H1149Q1145 474 1222 500" fill="#ffdfb9"/>
+  ${[600,694,1460,1540,1615].map((x,i)=>cypress(x,514,1.41+.44*Math.sin(i*3.7))).join('')}
+  <rect width="1600" height="500" fill="${fill('haze')}"/>
+  <g fill="none" stroke="#365e87" stroke-width="2.4" stroke-linecap="round"><path d="M930 144q12 -1 16 6q2-9 14-13M978 127q9 -1 12 4q3 -7 10-8M1379 197q9 -2 12 3q3-6 12-10"/></g>
+  <path d="M405 331C694 333 660 179 564 252S665 405 794 159" stroke="#fff" stroke-width="3" stroke-dasharray="7 9" class="trail" fill="none"/>
+  <g class="plane"><path d="M747 129L880 95L794 175L789 151Z" fill="white"/><path d="M789 151L880 95L794 175Z" fill="#6996d6"/><path d="M797 152L880 95L835 184Z" fill="#f4faff"/><path d="M797 152L794 175L810 163Z" fill="#437bc6"/></g>
+  </svg>`;
+}
+
+function deskObject(){
+  const grad=(name,a,b)=>`<linearGradient id="obj-${name}" x2=".7" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+  const book=(y,dx,c,d)=>`<g transform="translate(${dx} ${y})">
+    <path d="M23 0l64-23 105 12v19l-66 26-103-14z" fill="${d}"/>
+    <path d="M126 15l64-24v14l-64 26z" fill="url(#obj-page)"/>
+    <path d="M23 0l103 14v20l-103-14q-5-10 0-20" fill="${c}"/>
+    <path d="M23 0l64-23L192-11l-66 26z" fill="${c}"/>
+    <path d="M23 0l103 15" stroke="#ffffff80" stroke-width="2"/>
+    <path d="M39 6v10m5 -9v10m60-1v10" stroke="#ffffff9e" stroke-width="2.5"/>
+    <path d="M157 12l14-5v18l-7 -1-7 6Z" fill="#ff7254"/>
+  </g>`;
+  return `<svg class="still" viewBox="0 0 235 211" aria-hidden="true">
+    <defs>${grad('edge','#669eff','#163e9a')}${grad('rim','#d7f1ff','#4278ef')}${grad('page','#b7c2e6','#fff')}${grad('face','#c8daff','#fff')}${grad('book','#90c7ff','#4a7af4')}${grad('spine','#627aea','#1d3ebb')}
+      <filter id="obj-shadow"><feGaussianBlur stdDeviation="6"/></filter></defs>
+    <ellipse cx="119" cy="180" rx="82" ry="10" filter="url(#obj-shadow)" fill="#375393" opacity=".22"/>
+    <g class="volumes">${book(151,3,'url(#obj-spine)','#133596')}${book(129,-6,'url(#obj-book)','#2353c9')}</g>
+    <g class="time"><ellipse cx="106" cy="128" rx="48" ry="8" filter="url(#obj-shadow)" fill="#0f2d7a" opacity=".48"/>
+    <g transform="translate(100 77) rotate(-12)">
+      <ellipse cx="13" cy="4" rx="50" ry="55" fill="url(#obj-edge)"/>
+      <ellipse rx="50" ry="55" fill="url(#obj-rim)" stroke="#87b5ff"/>
+      <ellipse rx="43" ry="47" fill="url(#obj-face)" stroke="#5b8add" stroke-width="3"/>
+      ${repeatArt(12,i=>`<path transform="scale(.91 1) rotate(${i*30})" d="M0-40v5" stroke="#3b5492" stroke-width="2.8" stroke-linecap="round"/>`)}
+      <path d="M0-29V0" stroke="#192b57" stroke-width="5" stroke-linecap="round"/>
+      <path class="hand" d="M0 0L17 11" stroke="#192b57" stroke-width="5" stroke-linecap="round"/>
+      <circle r="4.6" fill="#ff714e"/>
+    </g></g>
+    <g class="value">${repeatArt(3,i=>`<g transform="translate(${166+i*2} ${152-i*10})">
+    <path d="M-26 0v8a26 9 0 0 0 52 0V0Z" fill="#ff9340"/><ellipse rx="26" ry="9" fill="#ffcc66" stroke="#ffe4ae" stroke-width="2"/><ellipse rx="19" ry="6" fill="#ffaf40"/>
+    </g>`)}</g>
+  </svg>`;
+}
+
+</script>
+
+<!-- app.js -->
+<script>
+const $ = id => document.getElementById(id);
+const icons = {
+  down:'M12 4v16m-7-7 7 7 7-7',up:'M12 20V4m-7 7 7-7 7 7',
+  arrow:'M4 12h16m-7-7 7 7-7 7',back:'M20 12H4m7-7-7 7 7 7',
+  close:'M5 5l14 14M19 5 5 19',search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0zm-2 5 6 6',
+  language:'M3 6h12M9 3v3M6 9q3 6 7 7m0-10Q11 14 3 18m10 3 4-11 4 11m-7-3h6',
+  bookmark:'M6 3h12v18l-6-4-6 4z',grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+  list:'M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12',plus:'M5 12h14M12 5v14',chevron:'M6 9l6 6 6-6',
+  source:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14', 
+  file:'M6 3h9l4 4v14H5V3zM9 11h6M9 15h4',
+  graph:'M3 9h6v6H3zm12-6h6v6h-6zm0 12h6v6h-6zM9 12h3V6h3m-3 6v6h3'
+};
+function icon(name){
+  return '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[name]+'"/></svg>';
+}
+document.querySelectorAll('[data-icon]').forEach(el=>el.insertAdjacentHTML('beforeend',icon(el.dataset.icon)));
+function loadLocal(key, fallback) {
+  try { return JSON.parse(localStorage.getItem('earthmate.b.preview.v2.'+key)) ?? fallback; }
+  catch { return fallback; }
+}
+function saveLocal(key,value) {
+  try {localStorage.setItem('earthmate.b.preview.v2.'+key,JSON.stringify(value));}
+  catch {notify('当前浏览器只保留本次阅读记录');}
+}
+let language=loadLocal('lang','en');
+let course=null, pending=null, selected=null, graphOrigin=null;
+const saved=new Set(loadLocal('saved',[]));
+const historyMap=loadLocal('position',{});
+const languages=['zh','en','id','vi'];
+const local=values=>values[languages.indexOf(language)] || values[0];
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+const scrollBehavior=()=>motion.matches?'instant':'smooth';
+let timer;
+function notify(text){
+  $('toast').textContent=text;
+  $('toast').hidden=false;
+  clearTimeout(timer);
+  timer=setTimeout(()=>$('toast').hidden=true,1800);
+}
+function languageHeader(){
+  $('language').value=language;
+  $('languageLabel').textContent=local(['中文','English','Indonesia','Tiếng Việt']);
+}
+function renderShelf(){
+  $('books').replaceChildren();
+  for(const book of courseList){
+    const link=document.createElement('a');
+    link.className='book';
+    link.href='#read/'+book.id;
+    link.append(artwork(book.id));
+    link.insertAdjacentHTML('beforeend',`<div class="book-info">
+      <p>${book.subject}${book.id==='econ'?'':' · 示例短课'}</p>
+      <h3>${book.title}</h3><span>${book.description}</span>
+      <strong>进入课程 ${icon('arrow')}</strong></div>`);
+    $('books').append(link);
+  }
+}
+for(const view of ['grid','list']){
+  $(view).onclick=()=>{
+    const swap=()=>{
+    $('books').classList.toggle('list',view==='list');
+    for(const key of ['grid','list']) $(key).setAttribute('aria-pressed',key===view);
+    };
+    if(document.startViewTransition&&!motion.matches)document.startViewTransition(swap);else swap();
+  };
+}
+function ids(book){return book.chapters.flatMap(ch=>ch.ids);}
+const settings=$('settings');
+let paged=loadLocal('paged',false),fontStep=Number(loadLocal('size',0));
+function syncSettings(){
+  $('continuous').setAttribute('aria-pressed',!paged);
+  $('paged').setAttribute('aria-pressed',paged);
+  $('smaller').disabled=fontStep<=-2;
+  $('larger').disabled=fontStep>=4;
+  $('normal').textContent=Math.round(100+fontStep*5)+'%';
+  $('reader').style.setProperty('--scale',1+fontStep*.05);
+}
+function readingAnchor(){
+  return [...document.querySelectorAll('.paragraph,.source')].find(el=>el.offsetHeight && el.getBoundingClientRect().bottom>135);
+}
+function applyPage(id){
+  if(!course)return;
+  const pages=[...$('article').querySelectorAll('.chapter,.source')];
+  const active=$(id)?.closest('.chapter,.source')||pages[0];
+  const limit=paged&&course.chapters.length>1;
+  for(const page of pages)page.hidden=limit&&page!==active;
+  const i=pages.indexOf(active);
+  $('pager').hidden=!limit;
+  $('pager').innerHTML=limit?
+    (i===0?'':'<button data-jump="'+pages[i-1].id+'">'+icon('back')+(i===2?'变式':'案例')+'</button>')+
+    (i===pages.length-1?'':'<button data-jump="'+pages[i+1].id+'">'+(i===0?'变式':'出处')+icon('arrow')+'</button>'):'';
+  if(limit&&!motion.matches)active.animate([{opacity:.2,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],{duration:320});
+}
+function revealPart(id){
+  if($(id)?.closest('.chapter[hidden],.source[hidden]'))applyPage(id);
+}
+function changeSetting(event){
+  if(!course)return;
+  const ctrl=event.target.closest('button');
+  if(!ctrl||ctrl.disabled)return;
+  const anchor=readingAnchor(),y=anchor?.getBoundingClientRect().top;
+  const update=()=>{
+    if(['paged','continuous'].includes(ctrl.id)){
+      paged=ctrl.id==='paged';
+      saveLocal('paged',paged);
+      applyPage(anchor?.id);
+    }else{
+      fontStep=ctrl.id==='normal'?0:fontStep+(ctrl.id==='larger'?1:-1);
+      saveLocal('size',fontStep);
+    }
+    syncSettings();
+    if(anchor&&y<innerHeight)scrollBy(0,anchor.getBoundingClientRect().top-y);
+    updateScroll();
+  };
+  if(document.startViewTransition&&!motion.matches)document.startViewTransition(update);else update();
+}
+settings.onclick=changeSetting;
+syncSettings();
+function scrollToPart(id,block='start'){
+  revealPart(id);
+  if(innerWidth<=1020&&selected&&block==='center'){
+    scrollBy({top:($(id).querySelector('mark')||$(id)).getBoundingClientRect().top-Math.max(145,innerHeight*.27),behavior:scrollBehavior()});
+  }else $(id)?.scrollIntoView({block,behavior:scrollBehavior()});
+  if(course)updateScroll();
+}
+function graphHTML(graph){
+  const [id,...labels]=graph;
+  const names=id==='S02'?['观察指标','变化后','对比']:id==='D02'?['第一眼','接着读','下一步']:['当前选择','放弃的最佳替代选项','该选项的价值'];
+  return `<details class="graph"><summary>${icon('graph')}<span>${id==='P05'?'岗位取消后 · ':''}概念图 <small>${id}</small></span>${icon('plus')}</summary>
+    <div class="map">${labels.map((label,i)=>`
+      <button data-source="${id}" data-node="${i}"><small>${names[i]}</small><b>${label}</b></button>`).join(icon('arrow'))}</div>
+</details>`;
+}
+
+const phrases=Object.keys(glossary).sort((a,b)=>b.length-a.length);
+function terms(str){
+  return str.replace(new RegExp(phrases.join('|'),'g'),word=>'<span class="word">'+word+'</span>');
+}
+function paragraphHTML(id){
+  return `<section class="paragraph" id="${id}">
+    <div class="para-meta"><small>${id}</small><button class="fold" title="展开或收起译文" aria-label="切换 ${id} 译文" aria-expanded="true" aria-controls="tr-${id}" data-toggle="${id}">${icon('language')}</button><button aria-label="收藏段落 ${id}" aria-pressed="${saved.has(id)}" data-save="${id}">${icon('bookmark')}</button></div>
+    <div><p class="original" lang="zh-CN">${terms(paragraphs[id][0])}</p>
+    <div class="bilingual" id="tr-${id}"><div><p class="translation" lang="${language}">${language==='zh'?'':local(paragraphs[id])}</p></div></div></div>
+  </section>`;
+}
+function renderReader(){
+  const previous=historyMap[course.id];
+  $('reader').dataset.course=course.id;
+  $('deskObject').innerHTML=course.id==='econ'?deskObject():'';
+  $('deskObject').dataset.scene='first';
+  $('intro').innerHTML=`<div class="intro-text">
+
+    <p>${course.subject}${course.id==='econ'?'':' · 示例短课'}</p>
+    <h1>${course.title}</h1><em>${course.english}</em>
+
+    <div class="intro-buttons"><button class="pill" id="start">开始阅读 ${icon('down')}</button>
+    ${previous?`<button id="resume">继续读 · ${previous}</button>`:''}</div>
+  </div><div class="cover"></div>`;
+  $('intro').querySelector('.cover').append(artwork(course.id));
+  $('start').onclick=()=>scrollToPart('chapter0');
+  if($('resume')) $('resume').onclick=()=>scrollToPart(previous);
+  $('toc').innerHTML=`<button data-jump="intro" class="book-title">${course.title}</button>`+
+    course.chapters.map((chapter,i)=>`<button data-jump="chapter${i}"><span>0${i+1}</span>${chapter.title}</button>`).join('')+
+    (course.id==='econ'?'<button data-jump="T01">'+icon('source')+'出处</button>':'');
+  const compactAsk=document.createElement('button');
+  compactAsk.id='compactAsk';
+  compactAsk.textContent='问小桌';
+  compactAsk.onclick=()=>$('quick').click();
+  $('toc').append(compactAsk);
+  $('article').innerHTML=course.chapters.map((ch,i)=>`<section class="chapter" id="chapter${i}">
+    <header><h2>${course.id==="econ"?(i?"条件变化":"校园案例"):ch.title}</h2>${!i?'<button class="taskBtn" id="taskBtn">'+icon("file")+'阅读任务</button>':''}</header>
+    ${ch.ids.map(id=>paragraphHTML(id)+(id===ch.graph[0]?graphHTML(ch.graph):'')).join('')}
+    </section>`).join('')+(course.id==='econ'?`<section id="T01" class="source">
+      <small>T01 · 教材原文节选</small>
+      <blockquote lang="zh-Hant">被放棄的事物中，價值最高者為機會成本</blockquote>
+      <p>《經濟學100題型測驗題庫》，第 1 章〈基本經濟活動〉，题型 1〈經濟學導論〉，印刷页码 1-1，「機會成本」条目。P01–P06 为团队原创校园案例。</p>
+      <a href="https://publish.get.com.tw/BookPre_pdf/67MU020702-1.PDF#page=1" target="_blank" rel="noopener noreferrer">查看出版方试读页 ↗</a><details class="notes"><summary>阅读提示</summary><p><b>N01</b> 读这句话时，先确定“被放弃的事物”包括哪些实际可选的方案，再看其中哪个对作选择的人最有价值。如果两项活动占用同一段时间，只能参加其中一项，就应比较各选项的价值。把两项活动的价值加起来，相当于假定原本可以同时参加两项活动。</p><p><b>N02</b> 对照校园案例 P02–P03：小林选择参加社团活动。在被放弃的工作中，她更看重做助教的机会。按案例给定的条件，80 元衡量的正是这个机会的价值。教材 T01 提供判断原则，具体数字来自团队案例。</p></details></section>`:'')+
+    '<div id="pager" hidden></div><a class="pill" href="#shelf">返回课程书架 '+icon('arrow')+'</a>';
+  $('pageOptions').hidden=course.chapters.length<2;
+  applyPage('chapter0');
+  $('taskBtn').onclick=()=>{
+    $('dialogTitle').textContent='阅读任务';
+    $('search').hidden=true;
+    const p=document.createElement('p');
+    p.textContent=course.task;
+    $('results').replaceChildren(p);
+    $('modal').showModal();
+  };
+  updateLanguage();
+}
+function updateLanguage(){
+  languageHeader();
+  $('reader').classList.toggle('mono',language==='zh');
+  document.querySelectorAll('.bilingual').forEach(el=>el.inert=language==='zh'||el.classList.contains('folded'));
+  document.querySelectorAll('.translation').forEach(el=>{
+    el.hidden=false;
+    if(language!=='zh')el.lang=language;
+    if(language!=='zh')el.textContent=local(paragraphs[el.closest('.paragraph').id]);
+    if(!motion.matches)el.animate([{opacity:.12,transform:'translateY(4px)'},{opacity:1,transform:'translateY(0)'}],{duration:330});
+  });
+  if(selected) renderMate();
+}
+$('language').onchange=event=>{
+  const anchor=readingAnchor();
+  const y=anchor?.getBoundingClientRect().top;
+  language=event.target.value;
+  saveLocal('lang',language);
+  hideAction();
+  document.querySelectorAll('[data-toggle]').forEach(b=>{b.setAttribute('aria-expanded','true');$(b.getAttribute('aria-controls')).classList.remove('folded')});
+  updateLanguage();
+  if(course && anchor && y<innerHeight){
+    scrollBy(0,anchor.getBoundingClientRect().top-y);
+    if(!motion.matches){
+      let stop=false;
+      const cancel=()=>{stop=true};
+      const end=performance.now()+460;
+      window.addEventListener('wheel',cancel,{once:true,passive:true});
+      window.addEventListener('touchstart',cancel,{once:true,passive:true});
+      const steady=()=>{
+        if(!stop&&anchor.isConnected&&performance.now()<end){
+          const delta=anchor.getBoundingClientRect().top-y;
+          if(Math.abs(delta)>.5)scrollBy(0,delta);
+          requestAnimationFrame(steady);
+        }else{
+          window.removeEventListener('wheel',cancel);
+          window.removeEventListener('touchstart',cancel);
+        }
+      };
+      requestAnimationFrame(steady);
+    }
+  }
+  updateScroll();
+};
+function hideAction(){pending=null;$('ask').hidden=true;}
+function getSelectionRange(){
+  const selection=window.getSelection();
+  if(!course||!selection.rangeCount||selection.isCollapsed) return hideAction();
+  const range=selection.getRangeAt(0);
+  const original=range.startContainer.parentElement.closest('.original');
+  if(!original || !original.contains(range.endContainer)){
+    if(original) notify('请在同一个中文段落内划选');
+    return hideAction();
+  }
+  const text=range.toString().trim();
+  if(!text) return hideAction();
+  const prefix=document.createRange();
+  prefix.selectNodeContents(original);
+  prefix.setEnd(range.startContainer,range.startOffset);
+  const rect=range.getBoundingClientRect();
+  pending={id:original.closest('.paragraph').id,text,
+    start:prefix.toString().length+range.toString().indexOf(text),
+    top:original.getBoundingClientRect().top};
+  $('ask').textContent=local(['问小桌','问小桌 · Ask','问小桌 · Tanya','问小桌 · Hỏi']);
+  $('ask').hidden=false;
+  $('ask').style.left=Math.max(8,Math.min(innerWidth-$('ask').offsetWidth-8,rect.left))+'px';
+  $('ask').style.top=(rect.top>125?rect.top-50:Math.min(innerHeight-46,rect.bottom+5))+'px';
+}
+document.addEventListener('pointerup',e=>{
+  if(e.target.closest('#ask')) return;
+  const word=e.target.closest('.word,.original mark');
+  if(word && getSelection().isCollapsed && e.button===0){
+    const range=document.createRange();range.selectNodeContents(word);
+    getSelection().removeAllRanges();getSelection().addRange(range);
+    getSelectionRange();
+    if(pending)$('ask').click();
+  }else if(e.target.closest('#article')) getSelectionRange();
+  else hideAction();
+});
+$('ask').onpointerdown=e=>e.preventDefault();
+$('ask').onclick=()=>{
+  if(!pending) return;
+  selected={...pending,expanded:false,draft:'',submitted:false};
+  window.getSelection().removeAllRanges();
+  hideAction();
+  clearGraphReturn();
+  highlight(selected.id,selected.text,selected.start);
+  renderMate();
+  if(innerWidth<=1020)scrollToPart(selected.id,'center');
+};
+function clearMark(){
+  document.querySelectorAll('.noted').forEach(el=>el.classList.remove('noted'));
+  document.querySelectorAll('.original mark').forEach(mark=>{
+    const parent=mark.parentNode;
+    parent.innerHTML=terms(paragraphs[parent.closest('.paragraph').id][0]);
+  });
+}
+function highlight(id,text,start){
+  clearMark();
+  const el=$(id).querySelector('.original');
+  const value=el.textContent;
+  const index=start??value.indexOf(text);
+  if(index<0) return;
+  const mark=document.createElement('mark');
+  mark.textContent=text;
+  const side=str=>{
+    const fragment=document.createElement('template');
+    fragment.innerHTML=terms(str);
+    return fragment.content;
+  };
+  el.replaceChildren(side(value.slice(0,index)),mark,side(value.slice(index+text.length)));
+  el.closest('.paragraph').classList.add('noted');
+}
+function jumpEvidence(id){
+  if(id==='T01'){clearMark();return scrollToPart(id,'center');}
+  highlight(id,evidence[id][0]);
+  scrollToPart(id,'center');
+}
+function closeMate(){
+  selected=null;
+  $('mate').hidden=true;
+  document.querySelector('.rest').hidden=false;
+  clearMark();
+}
+$('closeMate').onclick=closeMate;
+$('return').onclick=()=>{
+  if(!selected)return;
+  const {id,text,start,top}=selected;
+  revealPart(id);
+  clearGraphReturn();
+  closeMate();
+  highlight(id,text,start);
+  const element=$(id).querySelector('.original');
+  scrollBy({top:element.getBoundingClientRect().top-top,behavior:scrollBehavior()});
+};
+function renderMate(){
+  const {id,text,expanded,submitted,draft}=selected;
+  const term=Object.hasOwn(glossary,text)?glossary[text]:null;
+  const definition=text==='机会成本' && id!=='P03'?local(answers.P03).split(/[.。]/)[0]+(language==='zh'?'。 ':'. '):'';
+  const answer=definition+local(answers[id]||paragraphs[id]);
+  const refs=[id,...evidence[id].slice(1)];
+  const title=local(['查看解释','Show explanation','Lihat penjelasan','Xem giải thích']);
+  $('mate').hidden=false;
+  document.querySelector('.rest').hidden=true;
+  $('return').innerHTML=icon('back')+local(['回到原段','Back to text','Kembali ke teks','Về đoạn gốc'])+' · '+id;
+  $('responses').innerHTML=`<blockquote><small>${id} · 原文</small><p id="quote"></p></blockquote>
+    <div lang="${language}" class="guidance">${term?`<h3>${local(term)}</h3>`:`<b>${local(questions[id])}</b>`}
+    ${term||expanded||submitted?`<p>${answer}</p>`:`<button id="showAnswer">${title} ${icon('chevron')}</button>`}
+    </div>
+    <div class="refs"><small>${local(['查看依据','Sources','Sumber','Nguồn'])}</small>
+      ${refs.map(key=>`<button data-evidence="${key}" title="${evidence[key][0]}">${key} ↗</button>`).join('')}
+      ${course.id==='econ'?'<button data-evidence="T01">T01 ↗</button>':''}</div>
+    <details class="check" ${draft||submitted?'open':''}><summary>${local(['核对我的理解','Check my understanding','Periksa pemahaman','Kiểm tra cách hiểu'])}</summary>
+    <form><textarea id="draft" rows="3" required aria-label="我的理解" placeholder="${local(['写下你的理解…','My understanding…','Menurut saya…','Theo tôi…'])}"></textarea>
+    <button>${local(['对照原文','Compare with text','Bandingkan','Đối chiếu'])} ↗</button></form>
+    ${submitted?`<p>${evidence[id][0]}</p><small>示例提示 · 按段落提供</small>`:''}</details>`;
+  $('quote').textContent=text;
+  $('draft').value=draft;
+  $('draft').oninput=e=>{selected.draft=e.target.value;};
+  $('responses').querySelector('form').onsubmit=e=>{
+    e.preventDefault();
+    if(!selected.draft.trim())return;
+    selected.submitted=true;
+    renderMate();
+    jumpEvidence(id);
+  };
+  if($('showAnswer')) $('showAnswer').onclick=()=>{selected.expanded=true;renderMate();};
+  $('responses').scrollTop=0;
+  if(!motion.matches)$('responses').animate([{opacity:.25,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}],{duration:260,easing:'ease-out'});
+}
+function clearGraphReturn(){graphOrigin=null;$('graphReturn').hidden=true;}
+$('graphReturn').onclick=()=>{
+  if(graphOrigin){revealPart(graphOrigin.closest('.chapter').id);graphOrigin.scrollIntoView({block:'center',behavior:scrollBehavior()});}
+  clearGraphReturn();
+};
+document.addEventListener('click',event=>{
+  const button=event.target.closest('button');
+  if(!button) return;
+  const {save,jump,source,node,evidence:ref,toggle}=button.dataset;
+  if(toggle){
+    const folded=$('tr-'+toggle).classList.toggle('folded');
+    button.setAttribute('aria-expanded',String(!folded));
+    $('tr-'+toggle).inert=folded;
+  }
+  if(jump){ clearGraphReturn(); scrollToPart(jump); }
+  if(ref) jumpEvidence(ref);
+  if(save){
+    if(saved.has(save))saved.delete(save);else saved.add(save);
+    saveLocal('saved',[...saved]);
+    button.setAttribute('aria-pressed',saved.has(save));
+    notify(saved.has(save)?'已加入我的书签':'已移除书签');
+  }
+  if(source){
+    if(selected)closeMate();
+    graphOrigin=button.closest('.graph');
+    graphOrigin.querySelectorAll('[data-node]').forEach(el=>el.setAttribute('aria-pressed',String(el===button)));
+    const graph=course.chapters.find(ch=>ch.graph[0]===source).graph;
+    highlight(source,graph[Number(node)+1]);
+    scrollToPart(source,'center');
+    $('graphReturn').textContent='回到关系图 ↓';
+    $('graphReturn').hidden=false;
+  }
+});
+function showResults(){
+  const bookmarks=$('search').hidden;
+  const query=$('search').value.trim().toLowerCase();
+  const links=[];
+  for(const book of courseList){
+    if(!bookmarks && [book.title,book.subject,book.english].some(v=>v.toLowerCase().includes(query))){
+      links.push(`<a href="#read/${book.id}"><b>${book.subject} · ${book.title}</b>${icon('arrow')}</a>`);
+    }
+    for(const id of ids(book)){
+      if(bookmarks?saved.has(id):query&&[id,...paragraphs[id]].some(v=>v.toLowerCase().includes(query))){
+        links.push(`<a href="#read/${book.id}/${id}"><div><small>${book.title} · ${id}</small><p>${paragraphs[id][0]}</p></div>${icon('arrow')}</a>`);
+      }
+    }
+  }
+  $('results').innerHTML=links.join('')||'<p>'+(bookmarks?'点击教材段落旁的书签，就能在这里找到它。':'没有匹配的课程或段落，试试「机会成本」或 P04。')+'</p>';
+}
+function openModal(bookmarks){
+  $('dialogTitle').textContent=bookmarks?'我的书签':'搜索课程与正文';
+  $('search').hidden=bookmarks;
+  $('search').value='';
+  showResults();
+  $('modal').showModal();
+  if(!bookmarks)$('search').focus();
+}
+$('find').onclick=()=>openModal(false);
+$('saved').onclick=()=>openModal(true);
+$('dismiss').onclick=()=>$('modal').close();
+$('search').oninput=showResults;
+$('results').onclick=e=>{if(e.target.closest('a'))$('modal').close();};
+$('modal').onclick=e=>{if(e.target===$('modal'))$('modal').close();};
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!$('modal').open){
+    hideAction(); clearGraphReturn(); closeMate();
+  }
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openModal(false);}
+});
+$('backTop').onclick=()=>scrollTo({top:0,behavior:scrollBehavior()});
+let lastPosition;
+function recordPosition(){
+  if(course && lastPosition){
+    historyMap[course.id]=lastPosition;
+    saveLocal('position',historyMap);
+  }
+}
+window.addEventListener('pagehide',recordPosition);
+function route(){
+  recordPosition();
+  lastPosition=null;
+  const [view,key,id]=location.hash.slice(1).split('/');
+  course=view==='read'?courseList.find(book=>book.id===key):null;
+  closeMate(); hideAction(); clearGraphReturn();
+  $('readingPrefs').hidden=!course;
+  if(settings.matches(':popover-open'))settings.hidePopover();
+  $('reader').hidden=!course;
+  $('home').hidden=!!course;
+  $('progress').hidden=!course;
+  document.title=(course?course.title:'地球同桌')+' · EarthMate V2';
+  if(course){
+    renderReader();
+    scrollTo(0,0);
+    if(ids(course).includes(id)) scrollToPart(id,'center');
+  }else{
+    $('article').replaceChildren();
+    if(view==='shelf')scrollToPart('shelf'); else scrollTo({top:0,behavior:scrollBehavior()});
+  }
+  updateScroll();
+}
+function updateScroll(){
+  hideAction();
+  if(!course){
+    const shelfVisible=$('shelf').getBoundingClientRect().top<innerHeight*.38;
+    $('homeLink').classList.toggle('active',!shelfVisible);
+    $('shelfLink').classList.toggle('active',shelfVisible);
+    $('collage').style.setProperty('--scroll',Math.min(scrollY,900));
+    return;
+  }
+  $('homeLink').classList.remove('active'); $('shelfLink').classList.add('active');
+  $('progress').style.width=(100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))+'%';
+  const visible=ids(course).filter(id=>$(id).offsetHeight);
+  const current=visible.filter(id=>$(id).getBoundingClientRect().top<=Math.max(185,innerHeight*.34)).at(-1);
+  if(current)lastPosition=current;
+  const section=current||visible[0]||ids(course).at(-1);
+  $('compactAsk').disabled=$('quick').disabled=!visible.length;
+  const scene=['P02','P03','P04'].includes(section)?'sum':['P05','P06'].includes(section)?'book':'first';
+  if($('deskObject').dataset.scene!==scene)$('deskObject').dataset.scene=scene;
+  $('quick').dataset.id=section;
+  $('quick').title='查看 '+section+' 的提示';
+  $('intro').style.setProperty('--drift',Math.min(scrollY*.13,70)+'px');
+  let active,first;
+  for(const btn of $('toc').querySelectorAll('button[data-jump]:not(.book-title)')){
+    btn.classList.remove('on');
+    if($(btn.dataset.jump).hidden)continue;
+    first??=btn;
+    if($(btn.dataset.jump).getBoundingClientRect().top<innerHeight*.48 || scrollY>=document.documentElement.scrollHeight-innerHeight-2)active=btn;
+  }
+  (active||first)?.classList.add('on');
+}
+history.scrollRestoration='manual';
+window.addEventListener('scroll',updateScroll,{passive:true});
+window.addEventListener('resize',hideAction);
+function transitionPage(){
+  if(!motion.matches && document.startViewTransition && (!!course || location.hash.startsWith('#read/'))){
+    document.startViewTransition(route);
+  }else route();
+}
+window.addEventListener('hashchange',transitionPage);
+document.addEventListener('click',e=>{
+  const link=e.target.closest('a');
+  if(link && link.hash && link.hash===location.hash && link.origin===location.origin){
+    e.preventDefault();
+    transitionPage();
+  }
+});
+$('home').addEventListener('pointermove',e=>{
+  if(motion.matches)return;
+  $('collage').style.setProperty('--mx',(e.clientX/innerWidth-.5).toFixed(3));
+  $('collage').style.setProperty('--my',(e.clientY/innerHeight-.5).toFixed(3));
+});
+$('quick').onclick=()=>{
+  const id=$('quick').dataset.id;
+  const p=$(id).querySelector('.original');
+  const text=evidence[id][0];
+  pending={id,text,start:p.textContent.indexOf(text),top:p.getBoundingClientRect().top};
+  $('ask').click();
+  scrollToPart(id,'center');
+};
+const brand=$('brand');
+const letters=Array.from(brand.firstChild.data,letter=>{
+  const span=document.createElement('span');
+  span.textContent=letter;
+  return span;
+});
+brand.firstChild.replaceWith(...letters);
+brand.onpointermove=event=>{
+  if(motion.matches)return;
+  for(const letter of letters){
+    const r=letter.getBoundingClientRect();
+    const d=(event.clientX-r.left-r.width/2)/r.width;
+    const weight=Math.exp(-d*d*.88);
+    letter.style.transform='translateY('+(-weight*.076)+'em) rotate('+(-d*weight*9)+'deg)';
+  }
+};
+brand.onpointerleave=()=>letters.forEach(el=>el.style.transform='');
+renderShelf();
+languageHeader();
+route();
+</script>
+</body>
+</html>
