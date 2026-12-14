@@ -1,0 +1,56 @@
+{
+  "P01": {
+    "text": "周三下午，小林有两个小时可以自由安排。社团活动、助教工作和整理图书都在这段时间进行，她最多只能参加其中一项。她最终选择了社团活动。",
+    "answers": {
+      "zh": "小林选了社团活动。三个活动在同一时段，因此她放弃了两份工作。",
+      "en": "Xiaolin chose the club event. Since all three options overlap, she gave up both jobs.",
+      "id": "Xiaolin memilih kegiatan klub. Karena ketiga kegiatan berlangsung bersamaan, ia melepas kedua pekerjaan.",
+      "vi": "Tiểu Lâm chọn hoạt động câu lạc bộ. Vì cả ba hoạt động trùng giờ, cô từ bỏ cả hai công việc."
+    }
+  },
+  "P02": {
+    "text": "为了参加社团活动，小林放弃了两份都已确认可以参加的工作。做助教可以获得 80 元报酬，整理图书可以获得 50 元报酬。本例假定两份工作的其他收益与负担相同。因此，在被放弃的选项中，她更看重助教工作。",
+    "answers": {
+      "zh": "两份工作都可选。其他条件相同，助教的 80 元比整理图书的 50 元更有价值。",
+      "en": "Both jobs were available. Other things being equal, the 80-yuan teaching assistant shift was more valuable than shelving books for 50 yuan.",
+      "id": "Kedua pekerjaan tersedia. Dengan kondisi lain yang sama, menjadi asisten pengajar seharga 80 yuan lebih bernilai daripada menata buku seharga 50 yuan.",
+      "vi": "Cả hai việc đều có thể chọn. Với các điều kiện khác như nhau, việc trợ giảng 80 tệ có giá trị hơn việc xếp sách 50 tệ."
+    }
+  },
+  "P03": {
+    "text": "机会成本是作出选择时放弃的最佳可行替代选项的价值。在这个例子里，参加社团活动是小林的选择，做助教是她放弃的最佳可行替代选项，80 元报酬是这个选项的价值。即使社团活动免费参加，这个下午的选择仍有机会成本。",
+    "answers": {
+      "zh": "机会成本是做选择时放弃的最佳可行替代选项的价值。小林放弃的助教工作值 80 元。",
+      "en": "The value of the best available alternative given up when making a choice. Here, the teaching assistant shift is worth 80 yuan.",
+      "id": "Nilai alternatif terbaik yang tersedia tetapi dilepaskan saat membuat pilihan. Di sini, pekerjaan asisten pengajar bernilai 80 yuan.",
+      "vi": "Giá trị của phương án khả thi tốt nhất bị từ bỏ khi lựa chọn. Ở đây, việc trợ giảng có giá trị 80 tệ."
+    }
+  },
+  "P04": {
+    "text": "有人把两份工作的报酬相加，说小林放弃了 130 元。回到时间安排就能发现，即使小林放弃社团活动，也无法同时做这两份工作。她实际能选到的最佳替代选项只带来 80 元报酬，因此这里不能把 80 元和 50 元相加。",
+    "answers": {
+      "zh": "两份工作时间重叠。小林最多赚 80 元，只有同时做两份工作才能赚到 130 元。",
+      "en": "The shifts overlap. She could earn at most 80 yuan. Earning 130 yuan would require doing both jobs at once.",
+      "id": "Waktu kedua pekerjaan bertabrakan. Ia hanya bisa memperoleh paling banyak 80 yuan. Untuk mendapat 130 yuan, ia harus bekerja di keduanya sekaligus.",
+      "vi": "Hai ca làm trùng nhau. Cô chỉ có thể kiếm tối đa 80 tệ. Muốn có 130 tệ, cô phải làm cả hai việc cùng lúc."
+    }
+  },
+  "P05": {
+    "text": "现在改变一个条件。小林作决定之前，助教岗位已经取消，整理图书仍可获得 50 元报酬。假设除此以外没有其他可行选项，她仍然决定参加社团活动。这一次，她放弃的最佳可行替代选项是整理图书，机会成本相应变为 50 元。",
+    "answers": {
+      "zh": "原先的助教工作值 80 元，但决定前岗位已取消。只有整理图书还可选，所以是 50 元。",
+      "en": "The 80-yuan teaching assistant shift was cancelled before the decision. Only the library job was still available, so the opportunity cost is 50 yuan.",
+      "id": "Pekerjaan asisten pengajar dengan upah 80 yuan sudah dibatalkan sebelum keputusan dibuat. Hanya menata buku yang masih tersedia. Biaya peluangnya 50 yuan.",
+      "vi": "Việc trợ giảng 80 tệ đã bị hủy trước khi quyết định. Chỉ còn việc xếp sách nên chi phí cơ hội là 50 tệ."
+    }
+  },
+  "P06": {
+    "text": "如果这时又多出一份兼职，但不知道它的报酬，也不知道小林如何评价它，就无法确定这次选择的机会成本是多少。判断之前，要先弄清有哪些可行选项，以及当事人怎样比较它们的价值。",
+    "answers": {
+      "zh": "无法确定。要先知道新兼职的报酬和小林对它的评价。",
+      "en": "There is not enough information. We need the new job’s pay and Xiaolin’s assessment of its value.",
+      "id": "Informasi belum cukup. Kita perlu mengetahui upah pekerjaan baru dan penilaian Xiaolin.",
+      "vi": "Chưa đủ thông tin. Cần biết thù lao và cách Tiểu Lâm đánh giá công việc mới."
+    }
+  }
+}

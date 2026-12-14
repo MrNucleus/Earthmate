@@ -1,0 +1,37 @@
+{
+"P01":{
+"zh":"时间有限，小林必须在三项活动中取舍。\n社团活动、做助教和整理图书都占用周三下午仅有的两小时。小林选择社团活动，就同时放弃了两份工作。要判断这次选择的代价，接下来得比较这两份工作。",
+"en":"Limited time forces Xiaolin to choose.\nThe club event and both jobs occupy the same two hours on Wednesday. Choosing the club means giving up both jobs. To assess the cost, she must compare them.",
+"id":"Waktu yang terbatas memaksa Xiaolin memilih.\nKegiatan klub dan kedua pekerjaan berlangsung pada dua jam yang sama pada Rabu sore. Dengan memilih klub, ia melepas kedua pekerjaan. Nilai keduanya perlu dibandingkan.",
+"vi":"Thời gian có hạn buộc Tiểu Lâm phải lựa chọn.\nHoạt động câu lạc bộ và hai công việc đều diễn ra trong cùng hai giờ chiều thứ Tư. Chọn câu lạc bộ đồng nghĩa với bỏ cả hai việc. Cần so sánh giá trị của chúng."
+},
+"P02":{
+"zh":"助教是小林放弃的两个机会中更有价值的一个。\n两份工作都已确认可以参加，其他收益与负担也相同，所以报酬可以直接比较。助教能挣 80 元，整理图书能挣 50 元。正是这些前提让小林可以按收入判断哪份工作更值得选。",
+"en":"The teaching assistant job is the more valuable alternative.\nBoth jobs are available and equal in other benefits and demands. That makes pay a fair comparison here. Assisting pays 80 yuan and shelving books pays 50.",
+"id":"Menjadi asisten pengajar lebih bernilai.\nKedua pekerjaan tersedia dan manfaat serta beban lainnya sama. Karena itu upah bisa dibandingkan langsung. Asisten mendapat 80 yuan dan penata buku 50 yuan.",
+"vi":"Công việc trợ giảng có giá trị cao hơn.\nCả hai việc đều khả thi và các lợi ích, gánh nặng khác đều như nhau. Vì vậy có thể so sánh trực tiếp mức thù lao 80 nhân dân tệ khi trợ giảng với 50 khi xếp sách."
+},
+"P03":{
+"zh":"社团活动虽然免费，小林参加它仍有 80 元的机会成本。\n机会成本看的是放弃的最佳可行选择值多少。小林把这段时间用于社团活动，就放弃了原本能做的两份工作。其中最有价值的是助教工作，所以她为这次选择放弃了 80 元的收入。",
+"en":"The free club event still costs Xiaolin 80 yuan in forgone income.\nOpportunity cost measures the best feasible alternative given up. Spending the afternoon at the club rules out both jobs. The teaching assistant job is the better one, worth 80 yuan.",
+"id":"Meski kegiatan klub gratis, biaya peluangnya tetap 80 yuan.\nBiaya peluang adalah nilai alternatif terbaik yang bisa dipilih tetapi dilepas. Waktu untuk klub membuat Xiaolin melepas kedua pekerjaan. Pekerjaan terbaik, asisten pengajar, bernilai 80 yuan.",
+"vi":"Hoạt động câu lạc bộ miễn phí nhưng chi phí cơ hội vẫn là 80 nhân dân tệ.\nChi phí cơ hội là giá trị của phương án khả thi tốt nhất bị bỏ qua. Tiểu Lâm bỏ cả hai việc để tham gia câu lạc bộ. Việc trợ giảng có giá trị cao nhất, 80 nhân dân tệ."
+},
+"P04":{
+"zh":"把两份报酬相加，会高估小林实际放弃的收入。\n130 元的算法假定她能同时做两份工作。可即使不参加社团活动，两份工作的时间仍然重叠，她只能选一份。她最多能挣 80 元，因此机会成本是 80 元。",
+"en":"Adding the two wages overstates what Xiaolin gives up.\nThe 130-yuan calculation assumes she could do both jobs. Even without the club event, the shifts overlap. She can take only one, so her best possible earnings and opportunity cost are 80 yuan.",
+"id":"Menjumlahkan upah membuat biaya peluang terlalu tinggi.\nAngka 130 yuan mengandaikan kedua pekerjaan bisa dilakukan sekaligus. Tanpa kegiatan klub pun jadwalnya bertabrakan. Xiaolin hanya bisa memilih satu dan paling banyak memperoleh 80 yuan.",
+"vi":"Cộng hai khoản thù lao sẽ đánh giá quá cao thu nhập bị bỏ lỡ.\nCon số 130 giả định Tiểu Lâm có thể làm cả hai việc. Dù không tham gia câu lạc bộ, hai ca vẫn trùng giờ. Cô chỉ có thể làm một việc và kiếm tối đa 80 nhân dân tệ."
+},
+"P05":{
+"zh":"小林仍然参加社团活动，机会成本却从 80 元降到了 50 元。\n关键在于做决定时还有哪些选择。助教岗位在她决定前就已取消，原来的 80 元已经无法获得。假设没有其他机会，整理图书就是唯一可行的替代选项，因此它的 50 元报酬决定了新的机会成本。",
+"en":"Xiaolin makes the same choice, but its opportunity cost falls from 80 to 50 yuan.\nWhat matters is what she could still choose when deciding. The assistant job was already cancelled. With no other options, shelving books for 50 yuan is the only alternative to the club.",
+"id":"Pilihan Xiaolin tetap sama, tetapi biaya peluang turun dari 80 menjadi 50 yuan.\nYang penting adalah pilihan yang masih tersedia saat ia memutuskan. Posisi asisten sudah dibatalkan. Jika tidak ada pilihan lain, hanya pekerjaan menata buku senilai 50 yuan yang tersisa.",
+"vi":"Tiểu Lâm vẫn chọn câu lạc bộ nhưng chi phí cơ hội giảm từ 80 xuống 50 nhân dân tệ.\nĐiều quan trọng là các lựa chọn còn lại lúc quyết định. Vị trí trợ giảng đã bị hủy trước đó. Nếu không còn lựa chọn nào khác, chỉ còn việc xếp sách với thù lao 50 nhân dân tệ."
+},
+"P06":{
+"zh":"新增一份兼职后，现有信息不足以确定机会成本。\n整理图书仍值 50 元，但新兼职的报酬和小林对它的评价都未知。要先确认哪些工作可选，再按小林看重的条件比较它们，才能知道她放弃的最佳机会值多少。",
+"en":"The new job leaves the opportunity cost uncertain.\nShelving books still pays 50 yuan, but the new job’s pay and Xiaolin’s assessment are unknown. First identify feasible jobs, then compare them by what matters to her to find the best alternative.",
+"id":"Pekerjaan baru membuat biaya peluang belum dapat dipastikan.\nMenata buku tetap menghasilkan 50 yuan, tetapi upah pekerjaan baru dan penilaian Xiaolin belum diketahui. Tentukan pilihan yang tersedia, lalu bandingkan menurut hal yang ia anggap penting.",
+"vi":"Khi có thêm việc mới, chưa đủ dữ liệu để tính chi phí cơ hội.\nViệc xếp sách vẫn trả 50 nhân dân tệ, nhưng chưa biết thù lao việc mới và cách Tiểu Lâm đánh giá nó. Cần xác định các lựa chọn khả thi rồi so sánh theo điều cô coi trọng."
+}}
