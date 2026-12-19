@@ -19,3 +19,5 @@
 #mate .paragraph-guide p{font-size:14px;line-height:1.75;margin-top:6px}
 #mate .paragraph-guide+.paragraph-guide{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
 #mate .paragraph-guide+.paragraph-guide strong{font-size:14px;color:#425b79}
+#mate .film-jump{margin-top:9px;padding:6px 11px;border-radius:18px;font:600 12px/1.5 var(--ui);color:#1457b0;background:#eaf3ff}
+#mate .film-jump:hover{background:#d6eaff}
