@@ -1,10 +1,25 @@
+function readMode() {
+  if (window.earthMateQt) return window.earthMateQt.mode();
+  return fetch('/health', {cache:'no-store'}).then(r => r.json());
+}
+
+async function requestAssist(payload) {
+  if (window.earthMateQt) return window.earthMateQt.request(payload);
+  const response = await fetch('/api/v1/reading/assist', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    signal:AbortSignal.timeout(30000), body:JSON.stringify(payload)
+  });
+  if (!response.ok) throw Error();
+  return response.json();
+}
+
 function attachAssist(item) {
   if (course.id !== 'econ' || !/^P0[1-6]$/.test(item.id)) return;
   const panel = $('responses');
   const status = $('mate').querySelector('header small');
   if (status) {
     status.textContent = '正在检查连接…';
-    fetch('/health', {cache:'no-store'}).then(r => r.json()).then(data => {
+    readMode().then(data => {
       status.textContent = data.mode === 'ai' ? 'DeepSeek · AI' : local(['教材示例','Demo','Demo','Mẫu']);
     }).catch(() => { status.textContent = '连接不可用'; });
   }
@@ -60,15 +75,11 @@ function attachAssist(item) {
     if (check) form.after(result); else box.append(result);
     result.textContent = local(['正在查询…','Loading…','Memuat…','Đang tải…']);
     try {
-      const response = await fetch('/api/v1/reading/assist', {
-        method:'POST', headers:{'Content-Type':'application/json'},
-        signal:AbortSignal.timeout(30000),
-        body: JSON.stringify({courseId:'microeconomics',chapterId:'opportunity-cost',
-          paragraphId:item.id,selectedText:whole ? paragraphs[item.id][0] : item.text,language,
-          task:check?'check':'explain',studentInput:input})
+      const data = await requestAssist({
+        courseId:'microeconomics',chapterId:'opportunity-cost',paragraphId:item.id,
+        selectedText:whole ? paragraphs[item.id][0] : item.text,language,
+        task:check?'check':'explain',studentInput:input
       });
-      if (!response.ok) throw Error();
-      const data = await response.json();
       if (selected !== item || !box.isConnected) return;
       if (check && input !== draftBox.value.trim()) { result.remove(); return; }
       result.replaceChildren();
@@ -158,6 +169,18 @@ function attachVideo(box, item) {
       }
     });
   };
+  const watch = document.createElement('button');
+  watch.className = 'film-jump';
+  watch.type = 'button';
+  watch.textContent = '▶ 播放讲解 · 00:10';
+  watch.onclick = () => {
+    const panel = $('responses');
+    const top = film.getBoundingClientRect().top - panel.getBoundingClientRect().top;
+    panel.scrollTop += top - 12;
+    if (!video.src || video.error) play.click();
+    else video.play().catch(() => { video.controls = true; });
+  };
+  $('responses').querySelector('blockquote').append(watch);
   box.after(film);
 }
 

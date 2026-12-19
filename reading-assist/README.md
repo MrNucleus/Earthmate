@@ -6,11 +6,36 @@
 - 为 P01–P06 提供中文、英语、印尼语和越南语解读。DeepSeek 可按选区解释和核对学生理解，引用从本地教材提取。
 - P03 和 P05 共用百炼生成的校园视频，字幕按段落切换。播放器优先使用本地缓存，缺少缓存时播放随附的 campus-demo.mp4。播放不会调用模型。
 
-## 启动与验收
+## Qt 6 桌面版
 
-使用 Python 3.11+ 和 Git。阅读器优先使用仓库中的 desktop-reader/EarthMate-V2-Immersive.html，否则读取队友分支的 9d65d8a 提交。仅下载本分支 ZIP 不包含该页面。请用 Git 克隆仓库，在仓库根目录执行以下 PowerShell 命令。已有 .venv 时跳过首行。
+桌面版通过 PySide6 的 QWebEngineView 加载本地 V2 阅读器，通过 QWebChannel 调用与网页版共用的 service.answer。无需启动 Uvicorn。应用仅提供固定的本地资源，发布方试读页由系统浏览器打开。阅读偏好、进度和书签由独立的 Qt 用户配置保存。
 
-    git fetch origin codex/desktop-reader
+在仓库根目录使用 Python 3.11+，已有 PySide6（含 QtWebEngineWidgets、QtWebChannel）和 Pydantic 2 时可直接执行最后两行。
+
+    python -m venv .venv-qt
+    .\.venv-qt\Scripts\python.exe -m pip install -r reading-assist/requirements-qt.txt
+    .\.venv-qt\Scripts\python.exe reading-assist/smoke_qt.py
+    .\.venv-qt\Scripts\python.exe reading-assist/desktop.py
+
+离线测试使用临时浏览配置，不访问付费接口。实际使用时在「小桌设置」填写 DeepSeek 模型名和密钥，或沿用下方三个环境变量。设置只在本次运行中有效。界面显示「已配置 AI」表示已填入配置，调用结果以小桌回答标记为准。
+
+桌面版使用随附的 campus-demo.webm，使缺少 H.264 解码器的 Qt 也能播放。它由原版 10 秒 MP4 转码得到。更换视频后需同步更新 WebM，再打包。网页版继续使用 MP4 和百炼缓存。
+
+### Windows x64 本机打包
+
+本项目的打包脚本针对 Windows Anaconda 的目录结构，已在 Python 3.13、PySide6 6.9.2、Pydantic 2.12.4 下测试。需要 psutil、MinGW 的 gcc 和 windres。使用干净的输出目录，避免将旧文件放入新包。重新打包前先关闭应用。
+
+    python packaging/build_windows.py
+    $process = Start-Process -FilePath .\dist\EarthMate\EarthMate.exe -ArgumentList '--self-test' -Wait -PassThru -WindowStyle Hidden
+    $process.ExitCode
+    Compress-Archive -Path .\dist\EarthMate -DestinationPath .\dist\EarthMate-Windows-x64.zip
+
+自测退出码 0 表示通过。分发时请保留整个 EarthMate 目录。不要将密钥、.env 或个人阅读记录放入打包目录。
+
+## 浏览器版启动与验收
+
+仓库附带 desktop-reader/EarthMate-V2-Immersive.html，来自队友 codex/desktop-reader 分支的 9d65d8a 提交。网页后端在缺少该文件时也可从本地 Git 历史读取这个版本。以下命令从仓库根目录运行，已有 .venv 时跳过第一行。
+
     python -m venv .venv
     .\.venv\Scripts\python.exe -m pip install -r reading-assist/requirements.txt
     .\.venv\Scripts\python.exe -m uvicorn main:app --app-dir reading-assist --port 18001
