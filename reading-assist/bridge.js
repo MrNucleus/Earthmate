@@ -30,6 +30,7 @@ function attachAssist(item) {
     local(['选文释义','Selection','Pilihan','Đoạn chọn']));
   if (whole) {
     item.scope = 'paragraph';
+    study.attach(panel,item);
     const guide = paragraphGuides[item.id];
     const quote = panel.querySelector('blockquote');
     const original = document.createElement('details');
@@ -74,13 +75,15 @@ function attachAssist(item) {
     action.disabled = submit.disabled = true;
     if (check) form.after(result); else box.append(result);
     result.textContent = local(['正在查询…','Loading…','Memuat…','Đang tải…']);
+    const edition=whole?study.edition():'base';
+    if (whole) result.dataset.teachingEdition=edition;
     try {
       const data = await requestAssist({
         courseId:'microeconomics',chapterId:'opportunity-cost',paragraphId:item.id,
         selectedText:whole ? paragraphs[item.id][0] : item.text,language,
-        task:check?'check':'explain',studentInput:input
+        task:check?'check':'explain',studentInput:input,edition
       });
-      if (selected !== item || !box.isConnected) return;
+      if (selected !== item || !box.isConnected || !result.isConnected) return;
       if (check && input !== draftBox.value.trim()) { result.remove(); return; }
       result.replaceChildren();
       const tag = document.createElement('strong');
@@ -186,6 +189,7 @@ function attachVideo(box, item) {
 
 function updateParagraphUI() {
   if (course?.id !== 'econ') return;
+  study.mount();
   for (const paragraph of document.querySelectorAll('#article .paragraph')) {
     const id = paragraph.id;
     if (!/^P0[1-6]$/.test(id)) continue;

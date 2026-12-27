@@ -10,6 +10,8 @@ from PySide6.QtWidgets import QApplication
 from PySide6.QtWebEngineWidgets import QWebEngineView
 from PySide6.QtWebChannel import QWebChannel
 
+from build_offline import build_demo
+
 root = Path(__file__).resolve().parents[1]
 output = root / "dist/EarthMate"
 runtime = output / "runtime"
@@ -89,6 +91,8 @@ def build():
         copy(plugins / file, Path("plugins") / file)
 
     for file in ["desktop.py", "desktop.js", "smoke_qt.py", "assist.py", "provider.py", "render.py", "service.py",
+                 "curriculum.py", "curriculum.json", "practice.json", "learning-core.js", "study.js", "study.css",
+                 "language-picker.js", "language-picker.css",
                  "sample.json", "paragraphs.json", "video.css", "bridge.js", "earthmate.ico",
                  "campus.png", "campus-demo.webm"]:
         relative = Path("reading-assist") / file
@@ -101,6 +105,7 @@ def build():
     subprocess.run(["gcc", "-Os", "-s", "-mwindows", "packaging/launcher.c", "build/app.res",
                     "-o", "dist/EarthMate/EarthMate.exe"], cwd=root, check=True)
     shutil.copy2(root / "packaging/使用说明.txt", output / "使用说明.txt")
+    build_demo(output)
     print(output / "EarthMate.exe")
 
 

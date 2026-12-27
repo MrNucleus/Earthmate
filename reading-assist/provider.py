@@ -7,6 +7,7 @@ from urllib.parse import urlsplit
 from pydantic import BaseModel, ConfigDict, Field
 
 from assist import DATA
+from curriculum import retrieve
 
 
 class Answer(BaseModel):
@@ -62,9 +63,17 @@ def generate(selection, config=None):
             "Explain how the example or changed assumptions support that point. Avoid isolating one "
             "sentence or translating line by line. For check, address the student's claim using that logic."
         )
+    user_data = {"paragraphs": context, **selection.model_dump(exclude={"edition"})}
+    if selection.edition != "base" and selection.selectedText.strip() == context[selection.paragraphId]:
+        user_data["teaching_example"] = retrieve(selection.paragraphId, selection.edition)
+        prompt += (
+            " Use teaching_example only as a separately labelled analogy, not as textbook evidence. "
+            "Link its familiar terms to the selected paragraph. Keep the original decision, feasibility, "
+            "numbers and units unchanged. Do not infer the user's nationality or ability."
+        )
     body = {"model": config.model, "messages": [
         {"role": "system", "content": prompt},
-        {"role": "user", "content": json.dumps({"paragraphs": context, **selection.model_dump()}, ensure_ascii=False)},
+        {"role": "user", "content": json.dumps(user_data, ensure_ascii=False)},
     ]}
     request = Request(base + "/chat/completions", json.dumps(body).encode(), {
         "Content-Type": "application/json", "Authorization": "Bearer " + config.key

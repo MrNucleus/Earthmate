@@ -14,6 +14,7 @@ class Selection(BaseModel):
     paragraphId: str
     selectedText: str = Field(min_length=1, max_length=500)
     language: Literal["zh", "en", "id", "vi"]
+    edition: Literal["base", "in", "id", "th"] = "base"
     task: Literal["explain", "check"]
     studentInput: str = Field(default="", max_length=500)
 

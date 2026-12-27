@@ -20,6 +20,7 @@ from PySide6.QtWebEngineCore import (
 )
 from PySide6.QtWebEngineWidgets import QWebEngineView
 
+from curriculum import SOURCES
 from provider import ModelConfig, model_config
 from render import FILE, ROOT, render
 from service import Selection, answer
@@ -152,7 +153,9 @@ class Window(QMainWindow):
 
     def open_external(self, request):
         url = request.requestedUrl()
-        if request.isUserInitiated() and url.scheme() == "https" and url.host() == "publish.get.com.tw":
+        references = {source["url"] for source in SOURCES.values() if "url" in source}
+        references.add("https://publish.get.com.tw/BookPre_pdf/67MU020702-1.PDF#page=1")
+        if request.isUserInitiated() and any(url == QUrl(ref) for ref in references):
             QDesktopServices.openUrl(url)
 
     def menus(self):
@@ -202,7 +205,7 @@ class Window(QMainWindow):
         form.setContentsMargins(24, 22, 24, 22)
         form.setSpacing(14)
         form.addRow(QLabel("<b>DeepSeek 伴读</b>"))
-        form.addRow(QLabel("点击 AI 解释或核对时，会发送选文、前文和本次输入。\n使用模型可能产生费用。密钥仅在本次运行中有效。"))
+        form.addRow(QLabel("点击 AI 解释或核对时，会发送选文、前文和本次输入。\n整段解读还会附上所选教材案例，不含测验记录。\n使用模型可能产生费用。密钥仅在本次运行中有效。"))
         config = self.bridge.config
         model = QLineEdit(config.model if config and config.base_url == DEEPSEEK else "deepseek-flash")
         key = QLineEdit()
@@ -245,6 +248,7 @@ def run():
     os.environ.pop("EARTHMATE_API_KEY", None)
     register_scheme()
     app = QApplication([sys.argv[0]])
+    app.styleHints().setColorScheme(Qt.ColorScheme.Light)
     app.setOrganizationName("EarthMate")
     app.setApplicationName("EarthMate")
     if sys.platform == "win32":
