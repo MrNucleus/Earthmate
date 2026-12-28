@@ -1,0 +1,295 @@
+{
+  "P01": {
+    "term": "最多只能参加其中一项",
+    "gloss": [
+      [
+        "最多选一项",
+        "至少选一项",
+        "每项都要选"
+      ],
+      [
+        "At most one",
+        "At least one",
+        "All are required"
+      ],
+      [
+        "Paling banyak satu",
+        "Paling sedikit satu",
+        "Semua wajib"
+      ],
+      [
+        "เลือกได้ไม่เกินหนึ่งอย่าง",
+        "เลือกอย่างน้อยหนึ่งอย่าง",
+        "ต้องเลือกทั้งหมด"
+      ],
+      [
+        "Tối đa một",
+        "Ít nhất một",
+        "Phải chọn tất cả"
+      ]
+    ],
+    "explain": "「最多」给出上限，「只能」限制允许的选择。",
+    "task": [
+      "你去上课，放弃了唯一可做的 35 元兼职。机会成本是多少？",
+      "You attend class instead of your only available job worth ¥35. What is the opportunity cost?",
+      "Kamu mengikuti kelas dan melepas satu-satunya pekerjaan senilai ¥35. Berapa biaya peluangnya?",
+      "คุณเข้าเรียนแทนการทำงานเดียวที่มีค่าจ้าง ¥35 ต้นทุนค่าเสียโอกาสเท่าไร",
+      "Bạn đi học và bỏ công việc duy nhất trị giá ¥35. Chi phí cơ hội là bao nhiêu?"
+    ],
+    "options": [
+      35,
+      0,
+      70
+    ],
+    "reason": "只有一项可行的替代方案，所以看这份工作的价值。",
+    "simulation": {
+      "available": false,
+      "a": 0,
+      "b": 35
+    }
+  },
+  "P02": {
+    "term": "都已确认可以参加",
+    "gloss": [
+      [
+        "两项都可选",
+        "有一项被取消",
+        "尚未确认"
+      ],
+      [
+        "Both are available",
+        "One was cancelled",
+        "Nothing is confirmed"
+      ],
+      [
+        "Keduanya tersedia",
+        "Satu dibatalkan",
+        "Belum pasti"
+      ],
+      [
+        "เลือกได้ทั้งสองรายการ",
+        "ยกเลิกไปหนึ่งงาน",
+        "ยังไม่ยืนยัน"
+      ],
+      [
+        "Cả hai đều khả thi",
+        "Một việc bị hủy",
+        "Chưa xác nhận"
+      ]
+    ],
+    "explain": "「都」涵盖两项，「已」表示确认已经完成。可选不等于能同时做。",
+    "task": [
+      "参加排练，放弃两份时间冲突的工作，分别值 45、60 元。机会成本？",
+      "You rehearse instead of two overlapping shifts worth ¥45 and ¥60. What is the opportunity cost?",
+      "Kamu latihan alih-alih bekerja. Dua pekerjaan bertabrakan, upahnya ¥45 dan ¥60. Berapa biaya peluangnya?",
+      "คุณไปซ้อมแทนการทำงานสองงานที่เวลาชนกัน ค่าจ้าง ¥45 และ ¥60 ต้นทุนค่าเสียโอกาสเท่าไร",
+      "Bạn đi tập thay vì làm hai ca trùng giờ trị giá ¥45 và ¥60. Chi phí cơ hội là bao nhiêu?"
+    ],
+    "options": [
+      60,
+      45,
+      105
+    ],
+    "reason": "两份工作不能兼做，比较后取较大的 60 元。",
+    "simulation": {
+      "a": 45,
+      "b": 60
+    }
+  },
+  "P03": {
+    "term": "最佳可行替代选项",
+    "gloss": [
+      [
+        "能做到且最有价值的备选方案",
+        "已经选定的活动",
+        "所有放弃的活动"
+      ],
+      [
+        "Best feasible alternative",
+        "Activity already chosen",
+        "All rejected activities"
+      ],
+      [
+        "Alternatif terbaik yang layak",
+        "Kegiatan yang dipilih",
+        "Semua kegiatan yang dilepas"
+      ],
+      [
+        "ทางเลือกอื่นที่ทำได้และดีที่สุด",
+        "กิจกรรมที่เลือกแล้ว",
+        "ทุกกิจกรรมที่ไม่ได้เลือก"
+      ],
+      [
+        "Phương án thay thế khả thi tốt nhất",
+        "Hoạt động đã chọn",
+        "Tất cả hoạt động bị bỏ qua"
+      ]
+    ],
+    "explain": "「最佳」表示最有价值，「可行」限定了范围，「替代」指没有选择的另一种安排。",
+    "task": [
+      "一场免费讲座占满下午。两份备选兼职时间重叠，报酬为 90、40 元。听讲座的机会成本？",
+      "A free lecture takes the whole afternoon. Two alternative jobs overlap and pay ¥90 and ¥40. What does attending cost in forgone earnings?",
+      "Kuliah gratis berlangsung sepanjang sore. Dua pekerjaan alternatif bertabrakan dan membayar ¥90 dan ¥40. Berapa biaya peluang kuliah?",
+      "คุณเลือกฟังบรรยายฟรีตลอดบ่ายแทนงานสองงานที่เวลาชนกัน ค่าจ้าง ¥90 และ ¥40 ต้นทุนค่าเสียโอกาสเท่าไร",
+      "Bạn dự buổi giảng miễn phí cả chiều thay vì làm hai ca trùng giờ trả ¥90 và ¥40. Chi phí cơ hội là bao nhiêu?"
+    ],
+    "options": [
+      90,
+      0,
+      130
+    ],
+    "reason": "讲座免费，放弃的最佳可行收入仍有 90 元。",
+    "simulation": {
+      "a": 90,
+      "b": 40
+    }
+  },
+  "P04": {
+    "term": "即使……也无法同时做",
+    "gloss": [
+      [
+        "假设条件改变，仍不能兼做",
+        "条件一变就能兼做",
+        "必须同时做"
+      ],
+      [
+        "Still impossible even if things change",
+        "Possible as soon as things change",
+        "Both are required"
+      ],
+      [
+        "Tetap tidak bisa meski kondisi berubah",
+        "Langsung bisa jika kondisi berubah",
+        "Harus melakukan keduanya"
+      ],
+      [
+        "ถึงเปลี่ยนเงื่อนไขก็ยังทำพร้อมกันไม่ได้",
+        "เปลี่ยนเงื่อนไขแล้วทำได้ทันที",
+        "ต้องทำทั้งสองอย่าง"
+      ],
+      [
+        "Dù điều kiện thay đổi vẫn không thể làm cùng lúc",
+        "Có thể ngay khi điều kiện thay đổi",
+        "Phải làm cả hai"
+      ]
+    ],
+    "explain": "「即使……也……」引出让步。放弃社团活动，两份工作依然冲突。",
+    "task": [
+      "比赛占用两小时。若不比赛，两份各一小时的工作能先后完成，分别赚 30、55 元。参赛的机会成本？",
+      "A race takes two hours. Instead, you could do both one-hour jobs in sequence for ¥30 and ¥55. What is the opportunity cost of racing?",
+      "Lomba memakan dua jam. Dua pekerjaan satu jam bisa dilakukan berurutan, upahnya ¥30 dan ¥55. Berapa biaya peluang ikut lomba?",
+      "การแข่งขันใช้เวลาสองชั่วโมง งานละหนึ่งชั่วโมงทำต่อกันได้ทั้งสองงาน ได้ ¥30 และ ¥55 ต้นทุนค่าเสียโอกาสของการแข่งเท่าไร",
+      "Thi đấu mất hai giờ. Bạn có thể làm liên tiếp hai việc, mỗi việc một giờ, nhận ¥30 và ¥55. Chi phí cơ hội khi thi đấu là bao nhiêu?"
+    ],
+    "options": [
+      85,
+      55,
+      30
+    ],
+    "reason": "时间不冲突，两份工作能组成一个可行方案，合计 85 元。",
+    "simulation": {
+      "a": 30,
+      "b": 55,
+      "overlap": false
+    }
+  },
+  "P05": {
+    "term": "作决定之前，岗位已经取消",
+    "gloss": [
+      [
+        "先取消，再决定",
+        "先决定，再取消",
+        "取消时间未知"
+      ],
+      [
+        "Cancelled before the decision",
+        "Cancelled after the decision",
+        "Cancellation time unknown"
+      ],
+      [
+        "Dibatalkan sebelum memilih",
+        "Dibatalkan sesudah memilih",
+        "Waktu pembatalan tidak diketahui"
+      ],
+      [
+        "ยกเลิกก่อนตัดสินใจ",
+        "ยกเลิกหลังตัดสินใจ",
+        "ไม่ทราบเวลายกเลิก"
+      ],
+      [
+        "Hủy trước khi quyết định",
+        "Hủy sau khi quyết định",
+        "Chưa rõ thời điểm hủy"
+      ]
+    ],
+    "explain": "「之前」说明先后顺序。「已经」说明做决定时取消已生效。",
+    "task": [
+      "你决定去旅行前，收入 120 元的工作已取消，只剩 65 元的兼职。旅行的机会成本？",
+      "Before you chose to travel, the ¥120 job was cancelled. Only the ¥65 job remained. What is the opportunity cost?",
+      "Sebelum kamu memilih bepergian, pekerjaan ¥120 dibatalkan. Hanya pekerjaan ¥65 yang tersisa. Berapa biaya peluangnya?",
+      "ก่อนเลือกไปเที่ยว งาน ¥120 ถูกยกเลิก เหลืองาน ¥65 เท่านั้น ต้นทุนค่าเสียโอกาสเท่าไร",
+      "Trước khi bạn quyết định đi chơi, việc ¥120 bị hủy. Chỉ còn việc ¥65. Chi phí cơ hội là bao nhiêu?"
+    ],
+    "options": [
+      65,
+      120,
+      185
+    ],
+    "reason": "决策前已经取消的岗位不可行，排除后只剩 65 元。",
+    "simulation": {
+      "a": 120,
+      "b": 65,
+      "available": false
+    }
+  },
+  "P06": {
+    "term": "无法确定",
+    "gloss": [
+      [
+        "信息不够",
+        "数值为零",
+        "一定不变"
+      ],
+      [
+        "Not enough information",
+        "The value is zero",
+        "It cannot change"
+      ],
+      [
+        "Informasi belum cukup",
+        "Nilainya nol",
+        "Pasti tetap"
+      ],
+      [
+        "ข้อมูลไม่เพียงพอ",
+        "มีค่าเป็นศูนย์",
+        "ไม่เปลี่ยนแน่นอน"
+      ],
+      [
+        "Không đủ thông tin",
+        "Giá trị bằng 0",
+        "Chắc chắn không đổi"
+      ]
+    ],
+    "explain": "「无法确定」说明证据不足，不能直接当成零或沿用旧答案。",
+    "task": [
+      "你选择参加讲座，放弃两项互斥的兼职。一项值 70 元，另一项的价值未知。能确定机会成本吗？",
+      "You attend a talk instead of two mutually exclusive jobs. One is worth ¥70. The other has unknown value. Can you determine the opportunity cost?",
+      "Kamu ikut seminar dan melepas dua pekerjaan yang bertabrakan. Satu bernilai ¥70, nilai lainnya tidak diketahui. Berapa biaya peluangnya?",
+      "คุณเลือกฟังบรรยายแทนงานสองงานที่เวลาชนกัน งานหนึ่งมีมูลค่า ¥70 อีกงานไม่ทราบมูลค่า ระบุต้นทุนค่าเสียโอกาสได้ไหม",
+      "Bạn nghe giảng thay vì làm hai việc trùng giờ. Một việc trị giá ¥70, việc kia chưa rõ giá trị. Có xác định được chi phí cơ hội không?"
+    ],
+    "options": [
+      null,
+      70,
+      0
+    ],
+    "reason": "新兼职可能更有价值。70 元是已知方案的价值，还不能确定最终答案。",
+    "simulation": {
+      "a": 0,
+      "b": 70,
+      "available": false,
+      "unknown": true
+    }
+  }
+}

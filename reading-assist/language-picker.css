@@ -1,0 +1,49 @@
+/* Both pickers use the top layer so that the reader and dialog never clip a menu. */
+.lp-trigger{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:0 13px;height:38px;border:1px solid #d7e5f7;border-radius:22px;
+  background:linear-gradient(#fff,#f5f9ff);color:#224369;white-space:nowrap;
+  box-shadow:0 2px 5px #305b9209;font:600 13px/1.4 var(--ui);
+  transition:background .16s,border-color .16s,box-shadow .16s
+}
+.lp-trigger .lp-globe{color:#286bcb;stroke-width:1.55;width:18px;height:18px}
+.lp-trigger .lp-arrow{width:15px;height:15px;color:#537498;transition:transform .18s}
+.lp-trigger:hover,.lp-trigger[aria-expanded=true]{color:#1557b6;background:#edf5ff;border-color:#a4c9f7}
+.lp-trigger[aria-expanded=true]{box-shadow:0 0 0 3px #e2efffa6}
+.lp-trigger[aria-expanded=true] .lp-arrow{transform:rotate(180deg)}
+.lp-trigger:focus-visible{outline:2px solid #598fe4;outline-offset:2px}
+.lp-menu{
+  position:fixed;inset:auto;margin:0;padding:7px;width:min(276px,calc(100vw - 20px));
+  overflow:auto;overscroll-behavior:contain;background:#fff;
+  border:1px solid #dce7f5;border-radius:18px;box-shadow:0 12px 36px #2a557824,0 2px 5px #395d8610;
+  color:#213853;font:550 14px/1.4 var(--ui);text-align:left
+}
+.lp-menu .lp-title{font-weight:600;font-size:12px;color:#607897;letter-spacing:.04em;padding:6px 10px 7px}
+.lp-menu [role=option]{
+  display:flex;align-items:center;gap:9px;min-height:44px;padding:7px 9px;cursor:pointer;border-radius:11px;
+  outline:none;transition:background .13s
+}
+.lp-menu [role=option]+[role=option]{margin-top:2px}
+.lp-menu .lp-code{
+  display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:9px;
+  color:#235fbd;background:#e9f2ff;font:700 12px/1 var(--ui)
+}
+.lp-menu [data-lang=id] .lp-code{background:#dcf7f1;color:#087262}
+.lp-menu [data-lang=vi] .lp-code{background:#f0ebff;color:#704cb8}
+.lp-menu [data-lang=th] .lp-code{background:#fff2d8;color:#855b16}
+.lp-menu [data-lang=zh] .lp-code{background:#ffede8;color:#b44732;font-size:14px}
+.lp-menu .lp-translation{font-size:12px;font-weight:400;color:#5d738e;white-space:nowrap}
+.lp-menu [role=option] svg{margin-left:auto;visibility:hidden;color:#1764d0;width:18px;height:18px;stroke-width:2.3}
+.lp-menu [role=option]:hover{background:#f3f7fc}
+.lp-menu [aria-selected=true]{color:#1158ba;background:#eaf3ff;font-weight:650}
+.lp-menu [aria-selected=true] svg{visibility:visible}
+.lp-menu [role=option]:focus-visible{outline:2px solid #5e98e9;outline-offset:-2px}
+.lp-menu [role=option]:active{background:#deecff}
+#st-dialog .lp-field{display:flex;align-items:center;gap:9px;color:#526882;font-size:13px}
+#st-dialog .lp-trigger{background:#fff;height:34px;border-radius:12px;padding:0 10px}
+#st-dialog .lp-trigger:is(:hover,[aria-expanded=true]){background:#edf5ff}
+@media(max-width:900px){.lp-trigger{padding:0 9px;gap:5px;height:35px}.lp-trigger .lp-globe{width:16px;height:16px}}
+@media(max-width:600px){.actions .lp-globe{display:none}.actions .lp-trigger span{max-width:76px;text-overflow:ellipsis;overflow:hidden}}
+@media(max-width:440px){.actions .lp-trigger span{display:none}.actions .lp-globe{display:block}}
+@media(prefers-reduced-motion:reduce){.lp-trigger,.lp-trigger .lp-arrow,.lp-menu [role=option]{transition:none}}
+

@@ -5,6 +5,7 @@ node_modules/
 dist/
 build/
 .venv/
+.venv-qt/
 __pycache__/
 .DS_Store
 Thumbs.db

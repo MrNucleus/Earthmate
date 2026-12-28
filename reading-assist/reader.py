@@ -1,16 +1,12 @@
-import json
-from assist import GUIDES
 from functools import lru_cache
-from pathlib import Path
 import subprocess
 
 from fastapi import APIRouter, HTTPException
 from fastapi.responses import HTMLResponse, FileResponse
 from bailian import paths
+from render import FILE, ROOT, render
 
 router = APIRouter()
-ROOT = Path(__file__).resolve().parent
-FILE = "desktop-reader/EarthMate-V2-Immersive.html"
 
 
 @router.get("/", response_class=HTMLResponse, include_in_schema=False)
@@ -27,28 +23,10 @@ def reader():
             ).decode()
         except (OSError, subprocess.SubprocessError) as exc:
             raise HTTPException(503, "Fetch origin codex/desktop-reader first") from exc
-    hook = "  $('draft').value=draft;"
-    if html.count(hook) != 1 or html.count("function renderMate(){") != 1:
-        raise HTTPException(503, "Incompatible V2 reader")
-    html = html.replace("pending={id,text,start:p.textContent.indexOf(text)", "pending={id,text,scope:'paragraph',start:p.textContent.indexOf(text)")
-    html = html.replace("selected={...pending,expanded:false", "selected={...pending,expanded:pending.scope==='paragraph'||pending.text.trim()===paragraphs[pending.id][0].trim()")
-    html = html.replace("function languageHeader(){", "function languageHeader(){\n  updateParagraphUI();")
-    html = html.replace("function highlight(id,text,start){", """function highlight(id,text,start){
-  if (text === paragraphs[id]?.[0]) {
-    clearMark();
-    $(id).classList.add('noted','whole-reading');
-    return;
-  }""").replace("function clearMark(){", """function clearMark(){
-  document.querySelectorAll('.whole-reading').forEach(el=>el.classList.remove('whole-reading'));""")
-    html = html.replace("const text=evidence[id][0];", "const text=course.id==='econ'?paragraphs[id][0]:evidence[id][0];")
-    html = html.replace("highlight(id,evidence[id][0]);", "highlight(id,selected?.scope==='paragraph' && selected.id===id ? paragraphs[id][0] : evidence[id][0]);")
-    script = "const paragraphGuides=" + json.dumps(GUIDES).replace("</", "<\\/") + ";\n"
-    script += (ROOT / "bridge.js").read_text(encoding="utf8")
-    html = html.replace('</head>', '<style>' + (ROOT / 'video.css').read_text(encoding="utf8") + '</style></head>')
-    html = html.replace("function closeMate(){", "function closeMate(){\n  document.querySelector('#mate video')?.pause();")
-    return html.replace("function renderMate(){", script + "\nfunction renderMate(){").replace(
-        hook, hook + "\n  attachAssist(selected);")
-
+    try:
+        return render(html)
+    except ValueError as exc:
+        raise HTTPException(503, str(exc)) from exc
 
 
 @router.get("/api/v1/animation/poster")
