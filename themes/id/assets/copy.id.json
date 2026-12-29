@@ -1,0 +1,170 @@
+{
+  "source": "https://github.com/MrNucleus/Earthmate/blob/6417f446ada520b00cc8227f7906054e7f5ce4bc/reading-assist/curriculum.json",
+  "readOnly": true,
+  "existing": {
+    "name": "印尼",
+    "term": "Biaya peluang",
+    "title": "从阅读和观影到兼职选择",
+    "ref": "Universitas Gresik 馆藏 · Pengantar Ekonomi · Biaya Peluang",
+    "url": "https://elibs.unigres.ac.id/3170/1/E%20Book%20Pengantar%20Ekonomi.pdf#page=119",
+    "intro": "如果同一段时间只能读书或看电影，选择观影就放弃了本可从阅读中得到的知识。比较的是自己看重的收益，未必是钱。",
+    "native": "Jika memilih menonton film, kamu melepas kesempatan untuk belajar dari buku. Apa alternatif terbaik yang masih tersedia?",
+    "lang": "id",
+    "challenge": {
+      "question": "你选了看电影。书已借出，唯一能替代观影的是参加学习小组。你放弃了什么？",
+      "options": [
+        "小组学习的收获",
+        "读书的收获",
+        "电影票价"
+      ],
+      "answer": 0,
+      "why": "书已借出，读书不可行。与 P05 中岗位取消一样，先更新可行方案。"
+    }
+  },
+  "referenceLabels": [
+    "Bahasa Indonesia",
+    "小桌学习室",
+    "跨地区教材对照",
+    "教材对照",
+    "印尼",
+    "段落解读",
+    "条件推演",
+    "两份工作时间重叠",
+    "Kembali ke teks"
+  ],
+  "glossaryColumns": [
+    "zh",
+    "id",
+    "meaning",
+    "source"
+  ],
+  "glossaryDraft": [
+    [
+      "机会成本",
+      "biaya peluang",
+      "放弃的最佳可行替代选项的价值。",
+      "P03"
+    ],
+    [
+      "可行选项",
+      "pilihan yang tersedia",
+      "作决定时确实能选的方案。",
+      "P02 / P05"
+    ],
+    [
+      "报酬",
+      "upah",
+      "本例用报酬比较工作价值。",
+      "P02"
+    ],
+    [
+      "同一时段",
+      "pada waktu yang sama",
+      "先确认时间是否重合。",
+      "P01"
+    ],
+    [
+      "无法同时做",
+      "tidak dapat dilakukan sekaligus",
+      "两份报酬不能都拿到。",
+      "P04"
+    ],
+    [
+      "岗位已取消",
+      "pekerjaan sudah dibatalkan",
+      "从可行的选项中移除。",
+      "P05"
+    ],
+    [
+      "信息不足",
+      "informasi belum cukup",
+      "还不能确定机会成本。",
+      "P06"
+    ]
+  ],
+  "standaloneAssets": [
+    "同一小时",
+    "只选助教 · 80 元",
+    "先后两小时",
+    "两份可兼做 · 130 元"
+  ],
+  "themeText": {
+    "welcome": "Selamat datang",
+    "shelf": "Rak buku",
+    "mission": "Baca buku teks Mandarin dengan bantuan bahasa yang kamu kenal.",
+    "titles": [
+      "Biaya peluang",
+      "Rata-rata dan median",
+      "Hierarki visual"
+    ]
+  },
+  "promptFields": [
+    "zh",
+    "id",
+    "questionId",
+    "guidanceZh"
+  ],
+  "readingPrompts": {
+    "P01": [
+      "时间稀缺",
+      "Waktu terbatas",
+      "Apa saja yang berlangsung pada Rabu sore?",
+      "找出周三下午同时进行的三项活动。"
+    ],
+    "P02": [
+      "可行选项",
+      "Pilihan yang tersedia",
+      "Pekerjaan mana saja yang bisa diambil Xiaolin?",
+      "先找出确实能接的工作，再看报酬。"
+    ],
+    "P03": [
+      "机会成本",
+      "Biaya peluang",
+      "Jika kamu memilih menonton film, apa yang kamu lewatkan?",
+      "看电影时，你放弃了阅读的收获。换成小林，她放弃的最佳选择是什么？"
+    ],
+    "P04": [
+      "时间互斥",
+      "Jadwal bentrok",
+      "Bisakah Xiaolin melakukan kedua pekerjaan itu sekaligus?",
+      "试着把两份工作画在同一条时间轴上。它们的时段重叠吗？"
+    ],
+    "P05": [
+      "条件变化",
+      "Perubahan kondisi",
+      "Kalau bukunya sudah dipinjam, apakah kamu masih bisa membacanya?",
+      "书借走了，阅读就不再可选。助教岗位取消后，还剩哪份工作？"
+    ],
+    "P06": [
+      "信息不足",
+      "Informasi belum cukup",
+      "Apa lagi yang perlu diketahui tentang pekerjaan baru itu?",
+      "新兼职的报酬是多少？小林怎么看这份工作？"
+    ],
+    "S01": [
+      "中位数",
+      "Median",
+      "Setelah diurutkan, siapa yang berada di tengah?",
+      "把通勤时间排好序，再找中间那位同学。"
+    ],
+    "S02": [
+      "极端值",
+      "Nilai ekstrem",
+      "Jika waktu terlama bertambah, apakah mediannya ikut berubah?",
+      "只改变最长的通勤时间，排在中间的数会变吗？"
+    ],
+    "D01": [
+      "视觉焦点",
+      "Titik fokus",
+      "Apa yang pertama kali kamu lihat pada poster?",
+      "第一眼看海报，你先看到了哪条信息？"
+    ],
+    "D02": [
+      "信息分组",
+      "Pengelompokan",
+      "Informasi apa saja yang sebaiknya diletakkan berdekatan?",
+      "想一想，把时间和地点放在一起有什么好处？"
+    ]
+  },
+  "review": "新增的印尼语提示待母语者校读。既有译文和案例未改。"
+}
