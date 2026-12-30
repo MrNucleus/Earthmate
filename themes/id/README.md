@@ -4,6 +4,10 @@
 
 本目录交付《机会成本》的印尼主题设计、教学材料和主题资源。参考版本为 codex/reading-assist 分支的 6417f44。未修改公共演示页、原题库或其他国家主题。
 
+## PC 网页预览
+
+打开 [EarthMate-ID.html](demo/EarthMate-ID.html)，在 GitHub 文件页点击「Download raw file」下载。双击下载的 HTML 即可在浏览器中离线预览，无需安装依赖。初次打开默认显示英语，点击「English」并选择「Bahasa Indonesia」，即可查看印尼主题。
+
 ## 设计与教学材料
 
 - [一页设计说明](design/01-印尼主题设计说明.pdf)
