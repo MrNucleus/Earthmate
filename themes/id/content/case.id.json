@@ -1,0 +1,40 @@
+{
+  "basis": {
+    "links": {
+      "《Pengantar Ekonomi》印刷页 109": "https://elibs.unigres.ac.id/3170/1/E%20Book%20Pengantar%20Ekonomi.pdf#page=119",
+      "Indonesia Travel · Mega Mendung": "https://www.indonesia.travel/in/en/travel-ideas/heritage/menilik-makna-di-balik-mahakarya-7-motif-batik-di-indonesia",
+      "日惹文化部门 · Joglo": "https://budaya.jogjaprov.go.id/artikel/detail/Mengenal-Bangunan-Berarsitektur-Tradisional-Jawa-Bangunan-Joglo",
+      "UNESCO · 婆罗浮屠": "https://whc.unesco.org/en/list/592/",
+      "团队教材对照": "https://github.com/MrNucleus/Earthmate/blob/6417f446ada520b00cc8227f7906054e7f5ce4bc/reading-assist/curriculum.json",
+      "中文材料 P01–P06": "https://github.com/MrNucleus/Earthmate/blob/6417f446ada520b00cc8227f7906054e7f5ce4bc/reading-assist/sample.json",
+      "PC 演示源文件": "https://github.com/MrNucleus/Earthmate/blob/6417f446ada520b00cc8227f7906054e7f5ce4bc/demo/EarthMate-Demo.html"
+    },
+    "teamCase": {
+      "name": "印尼",
+      "term": "Biaya peluang",
+      "title": "从阅读和观影到兼职选择",
+      "ref": "Universitas Gresik 馆藏 · Pengantar Ekonomi · Biaya Peluang",
+      "url": "https://elibs.unigres.ac.id/3170/1/E%20Book%20Pengantar%20Ekonomi.pdf#page=119",
+      "intro": "如果同一段时间只能读书或看电影，选择观影就放弃了本可从阅读中得到的知识。比较的是自己看重的收益，未必是钱。",
+      "native": "Jika memilih menonton film, kamu melepas kesempatan untuk belajar dari buku. Apa alternatif terbaik yang masih tersedia?",
+      "lang": "id",
+      "challenge": {
+        "question": "你选了看电影。书已借出，唯一能替代观影的是参加学习小组。你放弃了什么？",
+        "options": [
+          "小组学习的收获",
+          "读书的收获",
+          "电影票价"
+        ],
+        "answer": 0,
+        "why": "书已借出，读书不可行。与 P05 中岗位取消一样，先更新可行方案。"
+      }
+    },
+    "originalP04": "有人把两份工作的报酬相加，说小林放弃了 130 元。回到时间安排就能发现，即使小林放弃社团活动，也无法同时做这两份工作。她实际能选到的最佳替代选项只带来 80 元报酬，因此这里不能把 80 元和 50 元相加。"
+  },
+  "newExercise": {
+    "usage": "仅作教学参考，未写入团队题库",
+    "question": "阿迪选择参加占满 9:00–11:00 的合唱排练。原本他能在同一场地先检票一小时赚 60 元，再引导观众一小时赚 40 元。可连续接班，按报酬比较，忽略其他成本。排练的机会成本是多少？",
+    "answer": "100 元。放弃的是两份工作组成的可行方案。",
+    "variant": "若改成两份工作都要在 9:00–10:00 全程到岗，不能兼做，答案变为 60 元。"
+  }
+}
